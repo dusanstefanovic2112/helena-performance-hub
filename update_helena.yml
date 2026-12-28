@@ -1,0 +1,32 @@
+name: Daily Update Helena Performance Hub
+
+on:
+  schedule:
+    - cron: '0 23,11 * * *' # Täglich um 00:00 & 12:00 Schweizer Zeit (MEZ/CET)
+  workflow_dispatch:     # Manuell startbar
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run update script
+        run: python3 update_helena.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "HelenaHubBot"
+          git config user.email "bot@helena-hub.local"
+          git add helena_live_data.json
+          git diff --staged --quiet || git commit -m "chore: daily update helena rankings & stats"
+          git push
