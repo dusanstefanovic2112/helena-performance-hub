@@ -276,6 +276,13 @@
   }
   #motivationToast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
 
+
+  .meal-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; }
+  .meal-tab { background:#0f1625; color:#cbd5e1; border:1px solid var(--border); border-radius:999px; padding:6px 11px; font-size:12px; font-weight:600; }
+  .meal-tab.active { background:var(--crimson); color:#fff; border-color:var(--crimson); }
+  .meal-buttons { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .meal-btn { background:#0f1625; color:#e2e8f0; border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-size:12px; text-align:left; line-height:1.2; cursor:pointer; }
+  .meal-btn:active, .meal-btn.picked { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
   code { display: none; }
   #cloudSyncCard { display: none; }
   footer { display: none; }
@@ -415,7 +422,7 @@
           <tr><td style="color:var(--muted);width:42%">Athletin</td><td><strong>Helena Stefanovic</strong> (Jg. 2014)</td></tr>
           <tr><td style="color:var(--muted)">Club / Schule</td><td>EL Taekwondo Club Opfikon · Sporttalentklasse ZH</td></tr>
           <tr><td style="color:var(--muted)">Trainerteam</td><td>Ehsan Naghibzadeh (4. Dan) &amp; Lisa Vogt (4. Dan)</td></tr>
-          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="acdcc9c9deecd8cdc9c7dbc3c2c8c382cfc4">[email&#160;protected]</a></code>)</td></tr>
+          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0777626275477366626c706869636829646f">[email&#160;protected]</a></code>)</td></tr>
           <tr><td style="color:var(--muted)">Trainingsumfang</td><td>~14.5 Stunden / Woche</td></tr>
           <tr><td style="color:var(--muted)">Langfristiges Ziel</td><td>Medaille an einer WM (Kadetten / Junioren)</td></tr>
         </table>
@@ -475,7 +482,7 @@
                 <option>Technik &amp; Taktik</option>
                 <option>Sparring / Wettkampf</option>
                 <option>Kraft &amp; Athletik (HPT)</option>
-                <option>Beweglichkeit &amp; Präventioit &amp; Prävention</option>
+                <option>Beweglichkeit &amp; Prävention</option>
                 <option>Mental &amp; Regeneration</option>
               </select>
             </div>
@@ -641,7 +648,41 @@
     </div>
 
     <div class="grid-equal" style="margin-top:14px">
-      <div class="card">
+      <div class="card" id="receiptCard" style="margin-top:14px;display:none">
+      <h2>Eltern-Buchhaltung · Belege</h2>
+      <div class="desc">Belege (Hotel, Benzin, Essen …) pro Turnier erfassen. Nur mit Passwort sichtbar.</div>
+      <div id="bkLock" style="margin-top:10px">
+        <label class="fl">Passwort</label>
+        <div style="display:flex;gap:6px">
+          <input type="password" id="bkPw" placeholder="Passwort" style="flex:1">
+          <button type="button" id="bkUnlockBtn" style="padding:8px 12px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.14);color:#f3f4f6;cursor:pointer">Entsperren</button>
+        </div>
+        <div id="bkPwMsg" style="font-size:12px;color:#fda4af;margin-top:6px"></div>
+      </div>
+      <div id="bkBody" style="display:none;margin-top:10px">
+        <form id="bkForm" style="display:grid;gap:8px">
+          <div><label class="fl">Datum</label><input type="date" id="bkDate" required></div>
+          <div><label class="fl">Turnier / Anlass</label><select id="bkEvent" required></select></div>
+          <div><label class="fl">Kategorie</label><select id="bkCat" required></select></div>
+          <div><label class="fl">Betrag (CHF)</label><input type="number" id="bkAmount" min="0" step="0.05" inputmode="decimal" required></div>
+          <div><label class="fl">Notiz</label><input type="text" spellcheck="true" lang="de" id="bkNote" placeholder="z. B. 2 Nächte, Zimmer Helena"></div>
+          <div><label class="fl">Foto des Belegs (aus Mediathek oder Kamera)</label><input type="file" id="bkPhoto" accept="image/*"></div>
+          <button type="submit" style="padding:10px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.18);color:#f3f4f6;cursor:pointer;font-weight:700">Beleg speichern</button>
+          <div id="bkMsg" style="font-size:12px;min-height:16px"></div>
+        </form>
+        <div id="bkTotal" style="margin-top:14px;font-weight:700"></div>
+        <div id="bkList" style="margin-top:8px"></div>
+        <button type="button" id="bkLockBtn" style="margin-top:12px;padding:8px 12px;border-radius:8px;border:1px solid #1f2a44;background:#0f1625;color:#f3f4f6;cursor:pointer">Sperren</button>
+      </div>
+    </div>
+
+    <div class="card" id="suppStockCard" style="margin-top:14px">
+      <h2>Supplement-Vorrat · Eltern</h2>
+      <div class="desc">Bestand in Portionen eintragen. Jeder Haken in der Supplements-Checkliste zieht automatisch 1 Portion ab. Rechtzeitig nachbestellen, bevor der Vorrat leer ist.</div>
+      <div id="suppStockBody" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
         <h2>Wochen-Compliance · Supplements</h2>
         <div class="desc">Übersicht der letzten 7 Tage (6 Zeitpunkte / Tag)</div>
         <div id="suppWeekBar"></div>
@@ -662,55 +703,36 @@
       <h2 style="font-size:14px">Essensplan bearbeiten (Trainer-Vorgabe)</h2>
       <div class="desc">Orientiert am Gewichtsziel −47 kg &amp; Trainingsalltag</div>
       <form id="mealForm">
-        <div class="row">
+        <h2 style="font-size:14px">Schnellauswahl – Ernährungsliste (PDF)</h2>
+        <div class="desc">Kategorie wählen, dann Gericht antippen → füllt das Feld darunter</div>
+        <div id="mealCatTabs" class="meal-tabs"></div>
+        <div id="mealButtonGrid" class="meal-buttons"></div>
+
+        <div class="row" style="margin-top:12px">
           <div>
             <label class="fl">Frühstück</label>
-            <select class="meal-preset" data-target="mealFruehstueck" style="margin-bottom:6px">
-              <option value="">— Vorlage wählen —</option>
-              <option value="Haferflocken mit Beeren, Naturjoghurt &amp; etwas Honig · Wasser (Eisen + Vitamin B12)">Haferflocken, Beeren &amp; Joghurt</option>
-              <option value="Vollkornbrot mit Ei/Frischkäse &amp; Gurke/Tomate (Eisen + Vitamin B12)">Vollkornbrot mit Ei &amp; Gemüse</option>
-              <option value="Quark/Skyr mit Banane, Chia &amp; Nüssen (Eisen + Vitamin B12)">Skyr/Quark mit Banane &amp; Nüssen</option>
-              <option value="Rührei mit Spinat &amp; 1 Scheibe Vollkorntoast (Eisen + Vitamin B12)">Rührei mit Spinat &amp; Toast</option>
-            </select>
-            <textarea spellcheck="true" lang="de" id="mealFruehstueck" placeholder="z. B. Haferflocken mit Beeren, Joghurt &amp; Honig"></textarea>
+            <textarea spellcheck="true" lang="de" id="mealFruehstueck" placeholder="z. B. Müesli / Gekochtes Ei mit Avocado"></textarea>
           </div>
           <div>
             <label class="fl">Mittag</label>
-            <select class="meal-preset" data-target="mealMittag" style="margin-bottom:6px">
-              <option value="">— Vorlage wählen —</option>
-              <option value="Poulet mit Reis, Brokkoli &amp; Olivenöl (Omega 3, Vitamin C &amp; D)">Poulet mit Reis &amp; Brokkoli</option>
-              <option value="Lachs/Fisch mit Vollkornpasta &amp; Gemüse (Omega 3, Vitamin C &amp; D)">Fisch mit Vollkornpasta &amp; Gemüse</option>
-              <option value="Rind/Tofu-Bowl mit Quinoa, Avocado &amp; Salat (Omega 3, Vitamin C &amp; D)">Protein-Bowl mit Quinoa &amp; Salat</option>
-              <option value="Kartoffeln mit Pouletbrust &amp; gedämpftem Gemüse (Omega 3, Vitamin C &amp; D)">Kartoffeln, Poulet &amp; Gemüse</option>
-            </select>
-            <textarea spellcheck="true" lang="de" id="mealMittag" placeholder="z. B. Poulet/Fisch mit Reis oder Vollkornpasta &amp; Gemüse"></textarea>
+            <textarea spellcheck="true" lang="de" id="mealMittag" placeholder="z. B. Reis mit Poulet und Brokkoli"></textarea>
           </div>
         </div>
         <div class="row">
           <div>
             <label class="fl">Vor dem Training</label>
-            <select class="meal-preset" data-target="mealVorTraining" style="margin-bottom:6px">
-              <option value="">— Vorlage wählen —</option>
-              <option value="1 Banane + 2 Datteln, 60 Min. vor Training (L-Carnitin)">Banane &amp; Datteln</option>
-              <option value="1–2 Scheiben Toast mit Honig, 60–90 Min. vorher (L-Carnitin)">Toast mit Honig</option>
-              <option value="Reiswaffel mit etwas Erdnussbutter &amp; Apfel (L-Carnitin)">Reiswaffel &amp; Apfel</option>
-              <option value="Kleine Portion Porridge / Müesli-Riegel (L-Carnitin)">Leichtes Porridge / Riegel</option>
-            </select>
-            <textarea spellcheck="true" lang="de" id="mealVorTraining" placeholder="z. B. Banane, Datteln oder Toast mit Honig (60–90 min vorher)"></textarea>
+            <textarea spellcheck="true" lang="de" id="mealVorTraining" placeholder="z. B. Eine halbe Banane"></textarea>
           </div>
           <div>
             <label class="fl">Abendessen</label>
-            <select class="meal-preset" data-target="mealAbendessen" style="margin-bottom:6px">
-              <option value="">— Vorlage wählen —</option>
-              <option value="Omelett mit Gemüse &amp; grünem Salat (Magnesium)">Omelett mit Gemüse &amp; Salat</option>
-              <option value="Hüttenkäse mit Tomaten, Gurke &amp; Vollkorn-Knäckebrot (Magnesium)">Hüttenkäse mit Gemüse</option>
-              <option value="Gegrillter Fisch / Poulet mit buntem Salat (Magnesium)">Fisch / Poulet mit Salat</option>
-              <option value="Gemüsesuppe mit Ei oder Linsen (Magnesium)">Gemüsesuppe mit Protein</option>
-            </select>
-            <textarea spellcheck="true" lang="de" id="mealAbendessen" placeholder="z. B. Eiweissreich &amp; leicht: Omelett, Fisch, Hüttenkäse, Salat/Gemüse"></textarea>
+            <textarea spellcheck="true" lang="de" id="mealAbendessen" placeholder="z. B. Salat mit Poulet"></textarea>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="margin-top:2px">
+          <label class="fl">Zwischenmahlzeit</label>
+          <textarea spellcheck="true" lang="de" id="mealSnack" placeholder="z. B. Rosinen mit Mandeln"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
           <button class="btn" type="submit">Essensplan speichern</button>
           <span class="desc" id="mealMsg" style="margin-bottom:0"></span>
         </div>
@@ -785,7 +807,7 @@
         <table>
           <thead><tr><th>Datum</th><th>Turnier</th><th>Klasse</th><th>Resultat / Gegnerin</th></tr></thead>
           <tbody>
-            <tr><td>06.02.2026</td><td>Austrian Open (G1)</td><td>−44 kg</td><td><span class="badge b-gray">Platz 17</span> · R32 L 0–��2 vs. M. Menahem</td></tr>
+            <tr><td>06.02.2026</td><td>Austrian Open (G1)</td><td>−44 kg</td><td><span class="badge b-gray">Platz 17</span> · R32 L 0–2 vs. M. Menahem</td></tr>
             <tr><td>13.03.2026</td><td>Dutch Open (G2)</td><td>−47 kg</td><td><span class="badge b-gray">Platz 9</span> · R16 L 0–2 vs. G. Kolovou</td></tr>
             <tr><td>20.03.2026</td><td>Belgian Open (G1)</td><td>−47 kg</td><td><span class="badge b-gray">Platz 9</span> · R16 L 0–2 vs. F. Bay</td></tr>
             <tr class="highlight"><td>22.05.2026</td><td><strong>Lux Open (G1)</strong></td><td>−47 kg</td><td><span class="badge b-gold">Platz 1 · Gold</span> · 4 Siege (Finale 2–0 vs. L. Walker)</td></tr>
@@ -1526,19 +1548,28 @@
     if (cfc) cfc.style.display = isCoach ? 'block' : 'none';
     if (afc) afc.style.display = isAth ? 'block' : 'none';
     if (typeof renderSupplements === 'function') renderSupplements();
+    const ssc = document.getElementById('suppStockCard');
+    if (ssc) ssc.style.display = role === 'Eltern' ? 'block' : 'none';
+    const rcd = document.getElementById('receiptCard');
+    if (rcd) rcd.style.display = role === 'Eltern' ? 'block' : 'none';
+    if (typeof renderReceipts === 'function') renderReceipts();
   }
 
   // Event listeners: Role switcher
+  function setActiveRole(role) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+    document.getElementById('activeRoleText').textContent = role;
+    applyRoleVisibility(role);
+    try { localStorage.setItem('hubDeviceRole', role); } catch (e) {}
+  }
   document.querySelectorAll('.role-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.role === 'Trainer' && currentRole !== 'Trainer') {
+      if (btn.dataset.role === 'Trainer' && currentRole !== 'Trainer' && sessionStorage.getItem('trainerOk') !== '1') {
         const pin = prompt('Trainer-PIN eingeben (Standard: 2027):');
         if (pin !== '2027') return;
+        sessionStorage.setItem('trainerOk', '1');
       }
-      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('activeRoleText').textContent = btn.dataset.role;
-      applyRoleVisibility(btn.dataset.role);
+      setActiveRole(btn.dataset.role);
     });
   });
 
@@ -1668,6 +1699,7 @@
           state.supplements[d][btn.dataset.supp] = !state.supplements[d][btn.dataset.supp];
           saveData(state);
           renderSupplements();
+          renderSuppStock();
         });
       });
     }
@@ -1677,11 +1709,18 @@
 
   // Coach Meal Plan (4 meals)
   const DEFAULT_MEALS = {
-    fruehstueck: 'Haferflocken mit Beeren, Naturjoghurt & etwas Honig · 1 Glas Wasser (Eisen + Vitamin B12)',
-    mittag: 'Poulet/Fisch/Tofu mit Reis oder Vollkornpasta, viel Gemüse & Olivenöl (Omega 3, Vitamin C & D)',
-    vorTraining: 'Leichte Kohlenhydrate 60–90 Min. vorher: Banane, 2 Datteln oder Toast mit Honig (L-Carnitin)',
-    abendessen: 'Proteinreich & leicht für Regeneration: Eier/Omelett, Fisch oder Hüttenkäse mit Gemüse/Salat (Magnesium)'
+    fruehstueck: '',
+    mittag: '',
+    vorTraining: '',
+    abendessen: '',
+    snack: ''
   };
+  // Einmalige Bereinigung: alle alten Essensplan-Texte leeren (läuft nur einmal)
+  if (!state.mealPlanClearedV2) {
+    state.mealPlan = { fruehstueck: '', mittag: '', vorTraining: '', abendessen: '', snack: '' };
+    state.mealPlanClearedV2 = true;
+    saveData(state);
+  }
   function renderDailyMealSummary() {
     const el = document.getElementById('dailyMealSummary');
     if (!el) return;
@@ -1690,7 +1729,8 @@
       { t: 'Frühstück', v: mp.fruehstueck },
       { t: 'Mittag', v: mp.mittag },
       { t: 'Vor dem Training', v: mp.vorTraining },
-      { t: 'Abendessen', v: mp.abendessen }
+      { t: 'Abendessen', v: mp.abendessen },
+      { t: 'Zwischenmahlzeit', v: mp.snack }
     ];
     el.innerHTML = items.map(i => `
       <div style="padding:8px 10px;border-radius:8px;background:#0f1625;border:1px solid var(--border);margin-bottom:7px">
@@ -1699,6 +1739,82 @@
       </div>`).join('');
   }
   renderDailyMealSummary();
+
+  const MEAL_DB = [
+    { key:'frueh', label:'Frühstück', target:'mealFruehstueck', items:[
+      'Müesli','Gekochtes Ei mit Avocado','Gekochtes Ei mit Tomaten','Gekochtes Ei mit Avocado und Tomaten',
+      'Gekochtes Ei mit Avocado und Gurke','Gekochtes Ei mit Früchten','Gekochtes Ei mit einer halben Banane und Pinienkernen',
+      'Gekochtes Ei mit zwei Datteln','Spiegelei','Zwei Spiegeleier','Spiegelei mit Toast','Spiegelei mit einem halben Apfel','Banane mit Erdnussbutter'
+    ]},
+    { key:'poulet', label:'Mittag · Poulet', target:'mealMittag', items:[
+      'Reis mit Poulet','Reis mit Poulet und Gemüse','Reis mit Poulet und Brokkoli','Kartoffeln mit Poulet',
+      'Kartoffeln mit Poulet und Gemüse','Kartoffeln mit Poulet und Brokkoli','Poulet mit Brokkoli','Poulet mit Salat'
+    ]},
+    { key:'fisch', label:'Mittag · Fisch', target:'mealMittag', items:[
+      'Reis mit Fisch','Reis mit Fisch und Brokkoli','Fisch mit Kartoffeln','Fisch mit Kartoffeln und Brokkoli','Fisch mit Gemüse'
+    ]},
+    { key:'fleisch', label:'Mittag · Fleisch', target:'mealMittag', items:[
+      'Reis mit Hackfleisch','Reis mit Hackfleisch und Gemüse','Spaghetti Bolognese','Spaghetti mit Hackfleisch',
+      'Lammfleisch mit Gemüse','Rindfleisch mit Kartoffeln und Brokkoli','Lammfleisch mit Kartoffeln und Brokkoli',
+      'Kartoffeln mit Fleisch und Paprika','Kartoffeln mit Fleisch und Brokkoli','Brokkoli mit Fleisch'
+    ]},
+    { key:'gem', label:'Mittag · Gemüse', target:'mealMittag', items:[
+      'Gekochte Kartoffeln mit Brokkoli und Tomaten'
+    ]},
+    { key:'vor', label:'Vor dem Training', target:'mealVorTraining', items:[
+      'Eine halbe Banane','Eine ganze Banane','Ein Apfel','Zwei Datteln','Zwei Datteln mit Mandeln',
+      'Zwei bis drei Datteln mit Mandeln','Datteln mit Nüssen','Zwei Mandeln','Mandeln mit Rosinen',
+      '30 g Rosinen mit 10 Mandeln','Eine halbe Banane oder zwei Datteln','Früchte nach Wahl'
+    ]},
+    { key:'salat', label:'Abend · Salate', target:'mealAbendessen', items:[
+      'Grüner Salat','Salat mit Poulet','Salat mit gekochtem Ei','Salat mit Fleisch',
+      'Tomatensalat mit Poulet und Mozzarella','Tomaten mit Avocado und Ei'
+    ]},
+    { key:'abend', label:'Abend · Gerichte', target:'mealAbendessen', items:[
+      'Fisch mit Gemüse','Fisch mit Kartoffeln und Brokkoli','Reis mit Fisch und Tomaten','Poulet mit Ofengemüse',
+      'Lammsteak mit gekochter Kartoffel','Hackfleisch mit Spaghetti','Gemüse aus dem Ofen'
+    ]},
+    { key:'snack', label:'Zwischenmahlzeit', target:'mealSnack', items:[
+      'Banane mit Erdnussbutter','Rosinen mit Mandeln','Datteln mit Mandeln','Datteln mit Nüssen',
+      'Zwei Datteln','Eine kleine Gurke','Karotte mit Gurke','Gurke mit Trauben','Früchte nach Wahl'
+    ]}
+  ];
+
+  function renderMealTabs() {
+    const tabs = document.getElementById('mealCatTabs');
+    if (!tabs) return;
+    tabs.innerHTML = MEAL_DB.map((c,idx) => '<button type="button" class="meal-tab'+(idx===0?' active':'')+'" data-key="'+c.key+'">'+c.label+'</button>').join('');
+    tabs.querySelectorAll('.meal-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        tabs.querySelectorAll('.meal-tab').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        renderMealButtons(b.dataset.key);
+      });
+    });
+    renderMealButtons(MEAL_DB[0].key);
+  }
+  function renderMealButtons(key) {
+    const grid = document.getElementById('mealButtonGrid');
+    if (!grid) return;
+    const cat = MEAL_DB.find(c=>c.key===key);
+    if (!cat) return;
+    grid.innerHTML = cat.items.map(it => {
+      const safe = it.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+      return '<button type="button" class="meal-btn" data-target="'+cat.target+'" data-val="'+safe+'">'+it+'</button>';
+    }).join('');
+    grid.querySelectorAll('.meal-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const ta = document.getElementById(b.dataset.target);
+        if (!ta) return;
+        const cur = ta.value.trim();
+        ta.value = cur ? cur + ' · ' + b.dataset.val : b.dataset.val;
+        ta.dispatchEvent(new Event('input'));
+        b.classList.add('picked');
+        setTimeout(()=>b.classList.remove('picked'), 400);
+      });
+    });
+  }
+
   const mealFormEl = document.getElementById('mealForm');
   if (mealFormEl) {
     const mp = state.mealPlan || DEFAULT_MEALS;
@@ -1706,13 +1822,27 @@
     document.getElementById('mealMittag').value = mp.mittag || '';
     document.getElementById('mealVorTraining').value = mp.vorTraining || '';
     document.getElementById('mealAbendessen').value = mp.abendessen || '';
+    const msEl = document.getElementById('mealSnack'); if (msEl) msEl.value = mp.snack || '';
+    // Supplements, die automatisch an jede Mahlzeit angehängt werden (Arthro Forte & Shilajit pausiert)
+    const MEAL_SUPP = {
+      fruehstueck: 'Eisen, Vitamin B12',
+      mittag: 'Omega 3, Vitamin C, Vitamin D3',
+      vorTraining: 'L-Carnitin, Multi Salt (während dem Training)',
+      abendessen: 'Magnesium, L-Arginin (vor dem Schlafen)'
+    };
+    function withSupp(text, hint) {
+      const base = text.replace(/\s*·\s*Supplements:[\s\S]*$/, '').trim();
+      if (!base || !hint) return base;
+      return base + ' · Supplements: ' + hint;
+    }
     mealFormEl.addEventListener('submit', e => {
       e.preventDefault();
       state.mealPlan = {
-        fruehstueck: document.getElementById('mealFruehstueck').value.trim(),
-        mittag: document.getElementById('mealMittag').value.trim(),
-        vorTraining: document.getElementById('mealVorTraining').value.trim(),
-        abendessen: document.getElementById('mealAbendessen').value.trim()
+        fruehstueck: withSupp(document.getElementById('mealFruehstueck').value.trim(), MEAL_SUPP.fruehstueck),
+        mittag: withSupp(document.getElementById('mealMittag').value.trim(), MEAL_SUPP.mittag),
+        vorTraining: withSupp(document.getElementById('mealVorTraining').value.trim(), MEAL_SUPP.vorTraining),
+        abendessen: withSupp(document.getElementById('mealAbendessen').value.trim(), MEAL_SUPP.abendessen),
+        snack: document.getElementById('mealSnack').value.trim()
       };
       saveData(state);
       renderDailyMealSummary();
@@ -1791,6 +1921,220 @@
     }
     el.innerHTML = rows.join('');
   }
+  // ---- Supplement-Vorrat (Eltern & Trainer) ----
+  // slots: Haken in der Checkliste · manual: Einnahme wird per Button erfasst
+  const SUPP_PRODUCTS = [
+    { key: 'eisen', name: 'Eisen', slots: ['morgen'], start: 33 },
+    { key: 'b12', name: 'Vitamin B12', slots: ['morgen'], start: 57 },
+    { key: 'omega3', name: 'Omega 3', slots: ['mittag'], start: 174 },
+    { key: 'vitC', name: 'Vitamin C', slots: ['mittag'], start: 310 },
+    { key: 'vitD', name: 'Vitamin D3', slots: ['mittag'], start: 27 },
+    { key: 'carnitin', name: 'L-Carnitin', slots: ['vorTraining'], start: 250 },
+    { key: 'elektrolyt', name: 'Multi Salt (Elektrolyten)', slots: ['waehrendTraining'], start: 90 },
+    { key: 'magnesium', name: 'Magnesium', slots: ['nachAbendessen'], start: 233 },
+    { key: 'arginin', name: 'L-Arginin', slots: ['vorSchlafen'], start: 250 },
+    // pausiert: Absprache mit Coach ausstehend (Daten bleiben gespeichert, auf false setzen zum Einblenden)
+    { key: 'arthro', name: 'Arthro Forte', slots: [], manual: true, start: 100, pausiert: true },
+    { key: 'shilajit', name: 'Shilajit', slots: [], manual: true, start: 60, pausiert: true }
+  ];
+  function suppUsedSince(prod, since) {
+    let n = 0;
+    const sup = state.supplements || {};
+    Object.keys(sup).forEach(d => {
+      if (since && d < since) return;
+      prod.slots.forEach(sl => { if (sup[d] && sup[d][sl]) n++; });
+    });
+    const man = ((state.suppManual || {})[prod.key]) || [];
+    man.forEach(d => { if (!since || d >= since) n++; });
+    return n;
+  }
+  function suppRemaining(prod) {
+    const st = (state.suppStock || {})[prod.key];
+    if (!st || st.start === '' || st.start == null) return null;
+    return Math.max(0, Number(st.start) - suppUsedSince(prod, st.since));
+  }
+  function renderSuppStock() {
+    const body = document.getElementById('suppStockBody');
+    if (!body) return;
+    if (!state.suppStock) state.suppStock = {};
+    if (!state.suppManual) state.suppManual = {};
+    if (!state.suppStockSeeded) {
+      // Startbestand aus der Erfassung vom 28.12.2026
+      SUPP_PRODUCTS.forEach(prod => { state.suppStock[prod.key] = { start: prod.start, since: today }; });
+      state.suppStockSeeded = true;
+      saveData(state);
+    }
+    body.innerHTML = SUPP_PRODUCTS.filter(prod => !prod.pausiert).map(prod => {
+      const st = state.suppStock[prod.key];
+      const rem = suppRemaining(prod);
+      let badge, label;
+      if (rem === null) { badge = 'b-gray'; label = 'Bestand noch nicht eingetragen'; }
+      else if (rem === 0) { badge = 'b-red'; label = 'leer · sofort bestellen'; }
+      else if (rem <= 3) { badge = 'b-red'; label = 'nur noch ' + rem + ' · jetzt bestellen'; }
+      else if (rem <= 7) { badge = 'b-gold'; label = 'nur noch ' + rem + ' · bald bestellen'; }
+      else { badge = 'b-green'; label = 'noch ' + rem + ' Portionen'; }
+      const since = st && st.since ? 'Bestand gezählt am ' + fmtDate(st.since).slice(0,5) : '';
+      const doneToday = ((state.suppManual || {})[prod.key] || []).indexOf(today) >= 0;
+      const manualBtn = prod.manual
+        ? (doneToday
+          ? '<span style="padding:8px 10px;font-size:12px;color:#10b981">✓ heute erfasst</span>'
+          : '<button type="button" data-manual="' + prod.key + '" style="padding:8px 10px;border-radius:8px;border:1px solid #f59e0b;background:rgba(245,158,11,0.12);color:#f3f4f6;cursor:pointer">−1 genommen</button>')
+        : '';
+      return '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1f2a44">' +
+        '<div><div style="font-weight:700">' + prod.name + '</div>' +
+        '<span class="badge ' + badge + '" style="margin-top:4px">' + label + '</span>' +
+        '<div style="font-size:11px;color:#9ca3af;margin-top:3px">' + since + '</div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
+        '<input type="number" min="0" inputmode="numeric" id="stockIn_' + prod.key + '" placeholder="Bestand" style="width:86px">' +
+        '<button type="button" data-stock="' + prod.key + '" style="padding:8px 12px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.14);color:#f3f4f6;cursor:pointer">Speichern</button>' +
+        manualBtn +
+        '</div></div>';
+    }).join('');
+    body.querySelectorAll('[data-stock]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.stock;
+        const v = document.getElementById('stockIn_' + key).value;
+        if (v === '') return;
+        state.suppStock[key] = { start: Number(v), since: today };
+        saveData(state);
+        renderSuppStock();
+      });
+    });
+    body.querySelectorAll('[data-manual]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.manual;
+        if (!state.suppManual[key]) state.suppManual[key] = [];
+        if (state.suppManual[key].indexOf(today) < 0) state.suppManual[key].push(today);
+        saveData(state);
+        renderSuppStock();
+      });
+    });
+  }
+  renderSuppStock();
+
+  // ---- Eltern-Buchhaltung · Belege ----
+  function bkPassword() { return 'Eltern2027'; }
+  function bkCats() { return ['Hotel', 'Benzin / Transport', 'Essen', 'Startgeld / Anmeldung', 'Physio / Medizin', 'Material', 'Sonstiges']; }
+  function bkEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function bkEventOptions() {
+    const set = [];
+    document.querySelectorAll('#tab-plan2027 table tbody tr, #tab-comps table tbody tr').forEach(tr => {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 2) return;
+      const d = tds[0].textContent.trim(), n = tds[1].textContent.trim();
+      if (d && n && d.length < 40) { const v = d + ' · ' + n; if (set.indexOf(v) < 0) set.push(v); }
+    });
+    set.push('Allgemein / ohne Turnier');
+    return set;
+  }
+  function bkCompress(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const max = 1024, k = Math.min(1, max / Math.max(img.width, img.height));
+          const w = Math.round(img.width * k), h = Math.round(img.height * k);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function renderReceipts() {
+    const lock = document.getElementById('bkLock'), body = document.getElementById('bkBody');
+    if (!lock || !body) return;
+    const unlocked = sessionStorage.getItem('bkUnlocked') === '1';
+    lock.style.display = unlocked ? 'none' : 'block';
+    body.style.display = unlocked ? 'block' : 'none';
+    if (!unlocked) return;
+    if (!state.receipts) state.receipts = [];
+    const evSel = document.getElementById('bkEvent'), catSel = document.getElementById('bkCat');
+    if (evSel && !evSel.options.length) bkEventOptions().forEach(v => evSel.add(new Option(v, v)));
+    if (catSel && !catSel.options.length) bkCats().forEach(v => catSel.add(new Option(v, v)));
+    const dateEl = document.getElementById('bkDate');
+    if (dateEl && !dateEl.value) dateEl.value = today;
+    const groups = {};
+    state.receipts.forEach(r => { (groups[r.event] = groups[r.event] || []).push(r); });
+    let grand = 0;
+    const html = Object.keys(groups).sort().map(ev => {
+      const items = groups[ev].slice().sort((x, y) => (x.date < y.date ? -1 : 1));
+      const sum = items.reduce((t, r) => t + (Number(r.amount) || 0), 0);
+      grand += sum;
+      const rows = items.map(r =>
+        '<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1f2a44">' +
+        (r.photo ? '<a href="' + r.photo + '" target="_blank" rel="noopener"><img src="' + r.photo + '" alt="Beleg" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid #1f2a44"></a>' : '<div style="width:52px;height:52px;border-radius:6px;background:#0f1625;border:1px dashed #334155"></div>') +
+        '<div><div style="font-weight:600">' + bkEsc(r.cat) + ' · ' + fmtDate(r.date) + '</div>' +
+        '<div style="font-size:12px;color:#9ca3af">' + bkEsc(r.note) + '</div></div>' +
+        '<div style="text-align:right"><div style="font-weight:700">CHF ' + Number(r.amount).toFixed(2) + '</div>' +
+        '<button type="button" data-bk-del="' + r.id + '" style="margin-top:4px;font-size:11px;background:none;border:none;color:#fda4af;cursor:pointer">löschen</button></div></div>'
+      ).join('');
+      return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-weight:700;color:#fcd34d"><span>' + bkEsc(ev) + '</span><span>CHF ' + sum.toFixed(2) + '</span></div>' + rows + '</div>';
+    }).join('');
+    document.getElementById('bkTotal').textContent = 'Gesamt: CHF ' + grand.toFixed(2) + ' · ' + state.receipts.length + ' Belege';
+    document.getElementById('bkList').innerHTML = html || '<div style="font-size:12px;color:#9ca3af">Noch keine Belege erfasst.</div>';
+    document.querySelectorAll('#bkList [data-bk-del]').forEach(b => b.addEventListener('click', () => {
+      if (!confirm('Beleg wirklich löschen?')) return;
+      state.receipts = state.receipts.filter(r => r.id !== b.dataset.bkDel);
+      saveData(state);
+      renderReceipts();
+    }));
+  }
+  (function bkInit() {
+    const unl = document.getElementById('bkUnlockBtn');
+    if (!unl) return;
+    unl.addEventListener('click', () => {
+      if (document.getElementById('bkPw').value === bkPassword()) {
+        sessionStorage.setItem('bkUnlocked', '1');
+        document.getElementById('bkPw').value = '';
+        document.getElementById('bkPwMsg').textContent = '';
+        renderReceipts();
+      } else {
+        document.getElementById('bkPwMsg').textContent = 'Falsches Passwort';
+      }
+    });
+    document.getElementById('bkLockBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('bkUnlocked');
+      renderReceipts();
+    });
+    document.getElementById('bkForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = document.getElementById('bkMsg');
+      const file = document.getElementById('bkPhoto').files[0];
+      let photo = '';
+      try { if (file) photo = await bkCompress(file); } catch (err) { msg.style.color = '#fda4af'; msg.textContent = 'Foto konnte nicht gelesen werden.'; return; }
+      if (!state.receipts) state.receipts = [];
+      const rec = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById('bkDate').value,
+        event: document.getElementById('bkEvent').value,
+        cat: document.getElementById('bkCat').value,
+        amount: Number(document.getElementById('bkAmount').value),
+        note: document.getElementById('bkNote').value.trim(),
+        photo: photo
+      };
+      state.receipts.push(rec);
+      try { saveData(state); }
+      catch (err) {
+        state.receipts.pop();
+        msg.style.color = '#fda4af';
+        msg.textContent = 'Speicher voll – bitte weniger oder kleinere Fotos speichern.';
+        return;
+      }
+      msg.style.color = '#10b981';
+      msg.textContent = 'Beleg gespeichert ✓';
+      document.getElementById('bkAmount').value = '';
+      document.getElementById('bkNote').value = '';
+      document.getElementById('bkPhoto').value = '';
+      renderReceipts();
+    });
+  })();
+
   renderSuppWeek();
 
   // HPT Weekly Checklist (4 exercises, 2x per week)
@@ -2000,12 +2344,27 @@
   renderWeights();
   renderLogs();
   renderPlan();
+  renderMealTabs();
   const agEl = document.getElementById('aGroup');
   if (agEl) agEl.addEventListener('change', () => {
     const mEl = document.getElementById('aMinutes');
     if (mEl) mEl.value = agEl.value;
   });
-  applyRoleVisibility('Athletin');
+  // Gerät merkt sich die Rolle: beim Öffnen startet die zuletzt gewählte Rolle
+  (function startWithDeviceRole() {
+    let r = 'Athletin';
+    try { r = localStorage.getItem('hubDeviceRole') || 'Athletin'; } catch (e) {}
+    if (!['Athletin', 'Eltern', 'Trainer'].includes(r)) r = 'Athletin';
+    if (r === 'Trainer' && sessionStorage.getItem('trainerOk') !== '1') {
+      const pin = prompt('Trainer-PIN eingeben (Standard: 2027):');
+      if (pin === '2027') sessionStorage.setItem('trainerOk', '1');
+      else r = 'Athletin';
+    }
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === r));
+    document.getElementById('activeRoleText').textContent = r;
+    applyRoleVisibility(r);
+    try { localStorage.setItem('hubDeviceRole', r); } catch (e) {}
+  })();
   const suEl = document.getElementById('syncUrl');
   const skEl = document.getElementById('syncKey');
   if (suEl) suEl.value = SUPABASE_URL;
@@ -2018,5 +2377,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7144b23d9f9a416',t:'MTc5ODUwMDAwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7144b23d9f9a416',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <div id="motivationToast" onclick="this.classList.remove('show')"></div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71bbe4c1fbe3dba',t:'MTc5ODU3ODEyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71bbe4c1fbe3dba',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
