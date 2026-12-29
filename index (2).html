@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Helena Hub">
+<meta name="theme-color" content="#0a0e17">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27%23e11d48%27/%3E%3Ctext x=%2790%27 y=%27112%27 font-family=%27Arial,sans-serif%27 font-size=%2772%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27%3EHS%3C/text%3E%3C/svg%3E">
+<meta name="format-detection" content="telephone=no">
+<title>Helena Stefanovic · Performance Hub 2027</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --bg-elev: #111827;
+    --bg-card: #141c2e;
+    --border: #1f2a44;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #e11d48;
+    --accent-soft: rgba(225, 29, 72, 0.14);
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, 0.14);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.14);
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: radial-gradient(circle at 15% -10%, rgba(225,29,72,0.12), transparent 40%),
+                radial-gradient(circle at 85% 0%, rgba(59,130,246,0.10), transparent 38%),
+                var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: #93c5fd; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 60px; }
+
+  /* Header */
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 18px 22px; background: rgba(17,24,39,0.88);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    backdrop-filter: blur(8px); margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    letter-spacing: 0.5px; color: #fff; box-shadow: 0 6px 18px rgba(225,29,72,0.35);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand .sub { font-size: 12.5px; color: var(--muted); }
+  .role-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .role-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-right: 4px; }
+  .role-btn {
+    border: 1px solid var(--border); background: #0f1625; color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .role-btn:hover { color: var(--text); border-color: #334155; }
+  .role-btn.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(225,29,72,0.35);
+  }
+
+  /* Nav Tabs */
+  nav.tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px;
+    padding: 6px; background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { background: #1e293b; color: #fff; }
+
+  /* Sections */
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; position: relative; overflow: hidden;
+  }
+  .kpi::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--kpi-color, var(--accent));
+  }
+  .kpi .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.5px; }
+  .kpi .meta { font-size: 12px; color: var(--muted); }
+
+  /* Grid Layouts */
+  .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 860px) {
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .card .desc { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+  }
+  .b-red { background: var(--accent-soft); color: #fda4af; }
+  .b-gold { background: var(--gold-soft); color: #fcd34d; }
+  .b-green { background: var(--green-soft); color: #6ee7b7; }
+  .b-blue { background: var(--blue-soft); color: #93c5fd; }
+  .b-gray { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+
+  /* Deadlines List */
+  .deadline {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; background: #0f1625; border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .deadline .t { font-size: 13px; font-weight: 700; }
+  .deadline .s { font-size: 12px; color: var(--muted); }
+
+  /* Forms */
+  form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 600px) { form .row { grid-template-columns: 1fr; } }
+  label.fl { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%; background: #0b1220; border: 1px solid #26334d; color: var(--text);
+    padding: 9px 11px; border-radius: 8px; font-size: 13px; font-family: inherit;
+    outline: none; transition: border 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 68px; }
+  .btn {
+    border: none; background: var(--accent); color: #fff; font-weight: 700;
+    padding: 9px 16px; border-radius: 8px; font-size: 13px; cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-sec {
+    background: #1e293b; color: #e5e7eb; border: 1px solid #334155;
+  }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 10px; border-bottom: 1px solid rgba(31,42,68,0.65); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr.highlight td { background: rgba(245, 158, 11, 0.06); }
+
+  /* Log items */
+  .log-item {
+    padding: 12px 14px; background: #0f1625; border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 9px;
+  }
+  .log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .log-title { font-weight: 700; font-size: 13.5px; }
+  .log-meta { font-size: 11.5px; color: var(--muted); }
+  .log-body { font-size: 13px; color: #e2e8f0; }
+
+  /* Filter Pills */
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pill {
+    border: 1px solid var(--border); background: #0f1625; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* SVG Chart container */
+  .chart-box { width: 100%; overflow-x: auto; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+
+  /* Links Grid */
+  .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .link-card {
+    display: block; padding: 13px 15px; background: #0f1625; border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); transition: border 0.15s, transform 0.15s;
+  }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+  .link-card .lt { font-weight: 700; font-size: 13.5px; margin-bottom: 2px; }
+  .link-card .ls { font-size: 12px; color: var(--muted); }
+
+  /* Progress Bars */
+  .bar-row { margin-bottom: 11px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+  .bar-bg { height: 8px; background: #0f1625; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .note-box {
+    font-size: 12px; color: var(--muted); padding: 10px 12px;
+    border-radius: 8px; background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.22);
+    margin-top: 12px;
+  }
+  footer {
+    margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted);
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+
+  /* iOS Safari & Mobile Optimizations */
+  body {
+    -webkit-text-size-adjust: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  button, a, select, input, textarea { touch-action: manipulation; }
+  nav.tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { white-space: nowrap; flex-shrink: 0; min-height: 40px; }
+  .role-btn { min-height: 36px; }
+  @media (max-width: 768px) {
+    .wrap { padding: 12px 12px calc(44px + env(safe-area-inset-bottom)); }
+    header { padding: 14px 14px; gap: 12px; }
+    .brand h1 { font-size: 17px; }
+    .brand .sub { font-size: 11.5px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi { padding: 12px 12px; }
+    .kpi .val { font-size: 22px; }
+    .card { padding: 14px 14px; }
+    input, select, textarea { font-size: 16px; min-height: 42px; }
+    .btn { min-height: 44px; width: 100%; }
+    .toolbar .btn { width: auto; flex: 1 1 auto; }
+  }
+
+  .ampel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .ampel-card { background: #111827; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .ampel-card .albl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .ampel-card .aval { font-size: 20px; font-weight: 800; margin-top: 3px; }
+  .ampel-card .asub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .ampel-green { border-left: 4px solid #10b981; }
+  .ampel-gold { border-left: 4px solid #f59e0b; }
+  .ampel-red { border-left: 4px solid #e11d48; }
+  @media (max-width: 768px) { .ampel-grid { grid-template-columns: 1fr; } }
+
+  #motivationToast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(30px);
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    color: #fff; padding: 14px 20px; border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(225,29,72,.45);
+    font-size: 14.5px; font-weight: 700; text-align: center;
+    max-width: 90vw; z-index: 9999; opacity: 0; pointer-events: none;
+    transition: opacity .35s ease, transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  #motivationToast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+
+  .meal-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; }
+  .meal-tab { background:#0f1625; color:#cbd5e1; border:1px solid var(--border); border-radius:999px; padding:6px 11px; font-size:12px; font-weight:600; }
+  .meal-tab.active { background:var(--crimson); color:#fff; border-color:var(--crimson); }
+  .meal-buttons { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .meal-btn { background:#0f1625; color:#e2e8f0; border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-size:12px; text-align:left; line-height:1.2; cursor:pointer; }
+  .meal-btn:active, .meal-btn.picked { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  code { display: none; }
+  #cloudSyncCard { display: none; }
+  footer { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="avatar">HS</div>
+      <div>
+        <h1>Helena Stefanovic · Performance Hub</h1>
+        <div class="sub">Swiss Taekwondo · Kadetten −47 kg · EL Taekwondo Club Opfikon · Saison 2026/2027</div>
+      </div>
+    </div>
+    <div class="role-bar">
+      <button class="role-btn" type="button" id="manualSyncBtn" title="Live aus Supabase laden">↻ Sync</button>
+      <span class="role-label">Ansicht:</span>
+      <button class="role-btn active" data-role="Athletin">Athletin</button>
+      <button class="role-btn" data-role="Trainer">Trainer</button>
+      <button class="role-btn" data-role="Eltern">Eltern</button>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Übersicht</button>
+    <button class="tab-btn" data-tab="training">Training &amp; Input</button>
+    <button class="tab-btn" data-tab="weight">Gewicht &amp; Ernährung</button>
+    <button class="tab-btn" data-tab="comps">Wettkämpfe 2026</button>
+    <button class="tab-btn" data-tab="plan2027">Jahresplan 2027</button>
+    <button class="tab-btn" data-tab="hpt">HPT &amp; Links</button>
+  </nav>
+
+  <!-- TAB 1: DASHBOARD -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div id="ampelBar" class="ampel-grid"></div>
+    <div class="card" id="countdownBanner" style="margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-color:rgba(245,158,11,0.45);background:linear-gradient(90deg,rgba(245,158,11,0.10),rgba(225,29,72,0.08))">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#fcd34d;font-weight:700">Nächster Wettkampf · Countdown</div>
+        <div style="font-size:18px;font-weight:800;margin-top:2px">Poissy Open E2 · 06.02.2027</div>
+        <div class="desc" style="margin-bottom:0" id="countdownSub">Gewichtsziel −47.0 kg · gesunde Planung</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="badge b-gold" style="font-size:13.5px;padding:7px 14px" id="countdownDays">40 Tage</span>
+        <span class="badge b-blue" style="font-size:13px;padding:7px 14px" id="countdownPace">−0.12 kg / Woche</span>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi" style="--kpi-color:#e11d48">
+        <div class="label">Schweiz-Rang (−47 kg)</div>
+        <div class="val">#1</div>
+        <div class="meta">5× Schweizer Meisterin</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#3b82f6">
+        <div class="label">Europa-Rang (WTE)</div>
+        <div class="val">#33</div>
+        <div class="meta">von 253 Athletinnen · 26.23 Pkt. (12/2026)</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#f59e0b">
+        <div class="label">Swiss Ranking 2026</div>
+        <div class="val">59 Pkt.</div>
+        <div class="meta">Gesamtliste: #12 → #3</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#10b981">
+        <div class="label">Medaillen seit 2022</div>
+        <div class="val">25</div>
+        <div class="meta">17 Gold · 4 Silber · 4 Bronze</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#8b5cf6">
+        <div class="label">Aktuelles Gewicht</div>
+        <div class="val" id="kpiWeight">46.4 kg</div>
+        <div class="meta" id="kpiWeightMeta">Zielklasse −47 kg · im Limit</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Ranking-Entwicklung Saison 2026</h2>
+        <div class="desc">Swiss Taekwondo Kadettenranking · Wechsel von −44 kg auf −47 kg im Frühjahr 2026</div>
+        <div class="chart-box" id="rankingChart"></div>
+      </div>
+
+      <div class="card">
+        <h2>Nächste Fristen &amp; Meilensteine</h2>
+        <div class="desc">Aus den E-Mails von Peer Steinkellner &amp; Jahresplan 2027</div>
+        <div class="deadline">
+          <div>
+            <div class="t">Anmeldung Team Event Athletes</div>
+            <div class="s">Event am 09.01.2027 in Biel (12:00–19:00)</div>
+          </div>
+          <span class="badge b-red">28.12.26</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Anmeldung Poissy Open E2</div>
+            <div class="s">Start im Februar · Absprache Club-/TPC-Coach</div>
+          </div>
+          <span class="badge b-gold">04.01.27</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Wintercamp Friedrichshafen</div>
+            <div class="s">Pflicht Nationalkader (mind. 3 von 5 Tagen)</div>
+          </div>
+          <span class="badge b-blue">04.–08.01.27</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Online-Info Eltern &amp; Athleten</div>
+            <div class="s">Saisonplanung 2027 · 20:00 Uhr</div>
+          </div>
+          <span class="badge b-gray">12.01.27</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">European Cadet Championships</div>
+            <div class="s">Saisonhöhepunkt · Samokov (BG)</div>
+          </div>
+          <span class="badge b-green">11.–13.11.27</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="card">
+        <h2>Letztes Trainer-Feedback</h2>
+        <div class="desc">Aktuellster Eintrag von Ehsan Naghibzadeh / Lisa Vogt</div>
+        <div id="latestCoachBox"></div>
+      </div>
+      <div class="card">
+        <h2>Profil &amp; Team</h2>
+        <div class="desc">Aktiver Modus: <strong id="activeRoleText">Athletin</strong></div>
+        <table>
+          <tr><td style="color:var(--muted);width:42%">Athletin</td><td><strong>Helena Stefanovic</strong> (Jg. 2014)</td></tr>
+          <tr><td style="color:var(--muted)">Club / Schule</td><td>EL Taekwondo Club Opfikon · Sporttalentklasse ZH</td></tr>
+          <tr><td style="color:var(--muted)">Trainerteam</td><td>Ehsan Naghibzadeh (4. Dan) &amp; Lisa Vogt (4. Dan)</td></tr>
+          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a4d4c1c1d6e4d0c5c1cfd3cbcac0cb8ac7cc">[email&#160;protected]</a></code>)</td></tr>
+          <tr><td style="color:var(--muted)">Trainingsumfang</td><td>~14.5 Stunden / Woche</td></tr>
+          <tr><td style="color:var(--muted)">Langfristiges Ziel</td><td>Medaille an einer WM (Kadetten / Junioren)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRAINING & INPUT -->
+  <section id="tab-training" class="tab-panel">
+    <div class="card" style="margin-bottom:14px">
+      <div style="margin-bottom:14px;padding:12px 14px;background:#0f1625;border:1px solid var(--border);border-radius:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+          <strong>Wochen-Belastung · Clubtraining</strong>
+          <span id="weeklyLoadLabel" style="color:#6ee7b7;font-weight:700">9.0 Std. / Ziel 9.0 Std.</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div>
+      </div>
+      <h2>Wochen-Trainingsplan · EL Taekwondo Opfikon</h2>
+      <div class="desc">Helenas Gruppen: <strong>Ninjas, Warriors, Titans, ELite</strong> · 9 Std. / Woche Clubtraining (gültig ab 01.10.2026)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tag</th><th>18:00–19:00</th><th>19:15–20:30</th><th>Dauer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Montag</strong></td><td><span class="badge b-green">Ninjas</span></td><td><span class="badge b-blue">ELite Taekwondo</span></td><td>2 Std. 15 Min.</td></tr>
+            <tr><td><strong>Dienstag</strong></td><td style="color:var(--muted)">–</td><td style="color:var(--muted)">Ruhetag / Athletik</td><td>–</td></tr>
+            <tr><td><strong>Mittwoch</strong></td><td><span class="badge b-gold">Warriors</span></td><td><span class="badge b-gray">Titans</span></td><td>2 Std. 15 Min.</td></tr>
+            <tr><td><strong>Donnerstag</strong></td><td><span class="badge b-green">Ninjas</span></td><td><span class="badge b-blue">ELite Taekwondo</span></td><td>2 Std. 15 Min.</td></tr>
+            <tr><td><strong>Freitag</strong></td><td><span class="badge b-gold">Warriors</span></td><td><span class="badge b-gray">Titans</span></td><td>2 Std. 15 Min.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-equal">
+      <div class="card" id="coachFormCard">
+        <h2>Trainer-Feedback erfassen</h2>
+        <div class="desc">Input für Ehsan, Lisa oder Peer zu Technik, Taktik, HPT-Empfehlungen &amp; Belastung</div>
+        <form id="coachForm">
+          <div class="row">
+            <div>
+              <label class="fl">Datum</label>
+              <input type="date" id="cDate" required>
+            </div>
+            <div>
+              <label class="fl">Trainer / Autor</label>
+              <select id="cAuthor">
+                <option>Ehsan Naghibzadeh</option>
+                <option>Lisa Vogt</option>
+                <option>Peer Steinkellner</option>
+                <option>Eltern (Notiz)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="fl">Schwerpunkt</label>
+              <select id="cFocus">
+                <option>Technik &amp; Taktik</option>
+                <option>Sparring / Wettkampf</option>
+                <option>Kraft &amp; Athletik (HPT)</option>
+                <option>Beweglichkeit &amp; Prävention</option>
+                <option>Mental &amp; Regeneration</option>
+              </select>
+            </div>
+            <div>
+              <label class="fl">Bewertung (1–10)</label>
+              <input type="number" id="cScore" min="1" max="10" value="8" required>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            <label class="fl">Beobachtung / Nächster Schritt</label>
+            <textarea spellcheck="true" lang="de" id="cNote" placeholder="z. B. Frontleg-Timing sehr stark, im Clinch noch sauberer lösen..." required></textarea>
+          </div>
+          <button class="btn" type="submit">Feedback speichern</button>
+        </form>
+      </div>
+
+      <div class="card" id="athleteFormCard">
+        <h2>Athletin Check-in (Helena)</h2>
+        <div class="desc">Tägliches Gefühl zu Training, Energie, Schlaf &amp; Körper</div>
+        <form id="athleteForm">
+          <div class="row">
+            <div>
+              <label class="fl">Datum</label>
+              <input type="date" id="aDate" required>
+            </div>
+            <div>
+              <label class="fl">Belastung RPE (1–10)</label>
+              <input type="number" id="aRpe" min="1" max="10" value="7" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="fl">Gruppe / Einheit</label>
+              <select id="aGroup">
+                <option value="135">Montag · Ninjas + ELite (135 Min.)</option>
+                <option value="0">Dienstag · Ruhetag / Athletik</option>
+                <option value="135">Mittwoch · Warriors + Titans (135 Min.)</option>
+                <option value="135">Donnerstag · Ninjas + ELite (135 Min.)</option>
+                <option value="135">Freitag · Warriors + Titans (135 Min.)</option>
+                <option value="90">Samstag · Freiwahl (90 Min.)</option>
+                <option value="120">HUB / Nationalkader (120 Min.)</option>
+                <option value="60">Athletik / HPT (60 Min.)</option>
+                <option value="0">Ruhetag (0 Min.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fl">Trainingszeit (Min.)</label>
+              <input type="number" id="aMinutes" min="0" max="480" value="135" placeholder="z. B. 135" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="fl">Schlaf (Stunden)</label>
+              <input type="number" step="0.5" id="aSleep" min="4" max="12" value="8.5" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="fl">Stimmung / Körpergefühl</label>
+              <select id="aMood">
+                <option>Sehr gut – frisch &amp; bereit</option>
+                <option>Gut – normal belastbar</option>
+                <option>Müde – Regeneration beachten</option>
+                <option>Schmerz / Hinweis nötig</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            <label class="fl">Kurze Notiz (optional)</label>
+            <textarea spellcheck="true" lang="de" id="aNote" placeholder="z. B. Prüfungsphase Schule, Beine nach Sparring etwas schwer..."></textarea>
+          </div>
+          <button class="btn" type="submit">Check-in speichern</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="card">
+        <h2>Gespeicherte Trainer-Inputs</h2>
+        <div id="coachLog"></div>
+      </div>
+      <div class="card">
+        <h2>Letzte Athletin Check-ins</h2>
+        <div id="athleteLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WEIGHT & NUTRITION -->
+  <section id="tab-weight" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Gewichtsverlauf · Zielklasse −47 kg</h2>
+        <div class="desc">Gesundes Gewichtsmanagement im Nachwuchsalter – keine extremen Cuts</div>
+        <div class="chart-box" id="weightChart"></div>
+        <div class="note-box">
+          <strong>Ampel-Leitlinie:</strong> Grün = bis 47.0 kg (im Limit) · Gelb = 47.1–48.0 kg (leicht drüber, rechtzeitig planen) · Rot = über 48.0 kg (Gespräch Trainer/Eltern/Ernährung).
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="weightFormWrap">
+        <h2>Neues Gewicht eintragen</h2>
+        <div class="desc">Tägliche Morgen-Aufgabe für Helena (nur in der Ansicht <em>Athletin</em> sichtbar)</div>
+        <form id="weightForm">
+          <div class="row">
+            <div>
+              <label class="fl">Datum</label>
+              <input type="date" id="wDate" required>
+            </div>
+            <div>
+              <label class="fl">Gewicht (kg)</label>
+              <input type="number" step="0.1" id="wVal" min="35" max="60" placeholder="46.4" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="fl">Eingetragen von</label>
+              <select id="wBy">
+                <option>Athletin</option>
+                <option>Eltern</option>
+                <option>Trainer (Ehsan / Lisa)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fl">Hinweis</label>
+              <input type="text" spellcheck="true" lang="de" id="wNote" placeholder="z. B. morgens nüchtern">
+            </div>
+          </div>
+          <button class="btn" type="submit">Gewicht speichern</button>
+        </form>
+        </div>
+        <div style="margin-top:16px">
+          <div class="desc" style="margin-bottom:8px"><strong>Letzte Messungen</strong></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Datum</th><th>Gewicht</th><th>Status</th><th>Von / Notiz</th></tr></thead>
+              <tbody id="weightTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="suppAlertCard" style="margin-top:14px;display:none;border-color:rgba(225,29,72,0.5);background:rgba(225,29,72,0.08)">
+      <h2 style="color:#fda4af">Offene Supplements (noch nicht eingenommen)</h2>
+      <div class="desc" style="margin-bottom:8px">Wird nur angezeigt, solange Einträge für den gewählten Tag fehlen.</div>
+      <div id="suppAlertList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+
+    <div class="card" id="suppCard" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div>
+          <h2 style="margin-bottom:2px">Tägliche Supplements-Checkliste (Helena)</h2>
+          <div class="desc" style="margin-bottom:0">Bitte jeden Zeitpunkt bestätigen – wird automatisch gespeichert</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="date" id="suppDate" style="width:auto">
+          <span class="badge b-gold" id="suppStatus">0 / 6 erledigt</span>
+        </div>
+      </div>
+      <div id="suppGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px"></div>
+    </div>
+
+    <div class="grid-equal" style="margin-top:14px">
+      <div class="card" id="receiptCard" style="margin-top:14px;display:none">
+      <h2>Eltern-Buchhaltung · Belege</h2>
+      <div class="desc">Belege (Hotel, Benzin, Essen …) pro Turnier erfassen. Nur mit Passwort sichtbar.</div>
+      <div id="bkLock" style="margin-top:10px">
+        <label class="fl">Passwort</label>
+        <div style="display:flex;gap:6px">
+          <input type="password" id="bkPw" placeholder="Passwort" style="flex:1">
+          <button type="button" id="bkUnlockBtn" style="padding:8px 12px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.14);color:#f3f4f6;cursor:pointer">Entsperren</button>
+        </div>
+        <div id="bkPwMsg" style="font-size:12px;color:#fda4af;margin-top:6px"></div>
+      </div>
+      <div id="bkBody" style="display:none;margin-top:10px">
+        <form id="bkForm" style="display:grid;gap:8px">
+          <div><label class="fl">Datum</label><input type="date" id="bkDate" required></div>
+          <div><label class="fl">Turnier / Anlass</label><select id="bkEvent" required></select></div>
+          <div><label class="fl">Kategorie</label><select id="bkCat" required></select></div>
+          <div><label class="fl">Betrag (CHF)</label><input type="number" id="bkAmount" min="0" step="0.05" inputmode="decimal" required></div>
+          <div><label class="fl">Notiz</label><input type="text" spellcheck="true" lang="de" id="bkNote" placeholder="z. B. 2 Nächte, Zimmer Helena"></div>
+          <div><label class="fl">Foto des Belegs (aus Mediathek oder Kamera)</label><input type="file" id="bkPhoto" accept="image/*"></div>
+          <button type="submit" style="padding:10px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.18);color:#f3f4f6;cursor:pointer;font-weight:700">Beleg speichern</button>
+          <div id="bkMsg" style="font-size:12px;min-height:16px"></div>
+        </form>
+        <div id="bkTotal" style="margin-top:14px;font-weight:700"></div>
+        <div id="bkList" style="margin-top:8px"></div>
+        <button type="button" id="bkLockBtn" style="margin-top:12px;padding:8px 12px;border-radius:8px;border:1px solid #1f2a44;background:#0f1625;color:#f3f4f6;cursor:pointer">Sperren</button>
+      </div>
+    </div>
+
+    <div class="card" id="suppStockCard" style="margin-top:14px">
+      <h2>Supplement-Vorrat · Eltern</h2>
+      <div class="desc">Bestand in Portionen eintragen. Jeder Haken in der Supplements-Checkliste zieht automatisch 1 Portion ab. Rechtzeitig nachbestellen, bevor der Vorrat leer ist.</div>
+      <div id="suppStockBody" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+        <h2>Wochen-Compliance · Supplements</h2>
+        <div class="desc">Übersicht der letzten 7 Tage (6 Zeitpunkte / Tag)</div>
+        <div id="suppWeekBar"></div>
+      </div>
+      <div class="card">
+        <h2>HPT-Pflichtübungen (2× / Woche)</h2>
+        <div class="desc">Die 4 mit <strong>SEHR WICHTIG</strong> markierten Übungen (Dysbalance ausgleichen)</div>
+        <div id="hptWeeklyGrid" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Heute · Essensplan (Tagesübersicht)</h2>
+      <div class="desc">Auf einen Blick für Helena, Eltern &amp; Trainer</div>
+      <div id="dailyMealSummary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px"></div>
+
+      <div id="mealEditWrap">
+      <h2 style="font-size:14px">Essensplan bearbeiten (Trainer-Vorgabe)</h2>
+      <div class="desc">Orientiert am Gewichtsziel −47 kg &amp; Trainingsalltag</div>
+      <form id="mealForm">
+        <h2 style="font-size:14px">Schnellauswahl – Ernährungsliste (PDF)</h2>
+        <div class="desc">Kategorie wählen, dann Gericht antippen → füllt das Feld darunter</div>
+        <div id="mealCatTabs" class="meal-tabs"></div>
+        <div id="mealButtonGrid" class="meal-buttons"></div>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label class="fl">Frühstück</label>
+            <textarea spellcheck="true" lang="de" id="mealFruehstueck" placeholder="z. B. Müesli / Gekochtes Ei mit Avocado"></textarea>
+          </div>
+          <div>
+            <label class="fl">Mittag</label>
+            <textarea spellcheck="true" lang="de" id="mealMittag" placeholder="z. B. Reis mit Poulet und Brokkoli"></textarea>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="fl">Vor dem Training</label>
+            <textarea spellcheck="true" lang="de" id="mealVorTraining" placeholder="z. B. Eine halbe Banane"></textarea>
+          </div>
+          <div>
+            <label class="fl">Abendessen</label>
+            <textarea spellcheck="true" lang="de" id="mealAbendessen" placeholder="z. B. Salat mit Poulet"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:2px">
+          <label class="fl">Zwischenmahlzeit</label>
+          <textarea spellcheck="true" lang="de" id="mealSnack" placeholder="z. B. Rosinen mit Mandeln"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" type="submit">Essensplan speichern</button>
+          <span class="desc" id="mealMsg" style="margin-bottom:0"></span>
+        </div>
+      </form>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <label class="fl">Freifeld · Trainer-Notiz (Gewicht &amp; Ernährung)</label>
+          <textarea spellcheck="true" lang="de" id="trainerNutritionNote" rows="3" placeholder="Eigene Vorgaben, Hinweise oder Anpassungen für Helena frei eingeben..."></textarea>
+          <button class="btn btn-ghost" type="button" id="saveNutritionNoteBtn" style="margin-top:8px">Notiz speichern</button>
+        </div>
+      </div>
+    </div>
+      <div class="card" id="athleteRemindersCard" style="display:none;margin-top:14px">
+      <h2>Erinnerungen (Gewicht &amp; Supplements)</h2>
+      <div class="desc">Nur für Helena sichtbar · Browser-Meldung oder iPhone-Kalender-Wecker (.ics)</div>
+      <div class="row" style="margin-top:8px">
+        <div><label class="fl">Gewicht am Morgen</label><input type="time" id="remWeight" value="07:00"></div>
+        <div><label class="fl">Supplements · Morgen</label><input type="time" id="remSuppAm" value="07:30"></div>
+        <div><label class="fl">Supplements · Mittag</label><input type="time" id="remSuppNoon" value="12:30"></div>
+        <div><label class="fl">Supplements · Abend</label><input type="time" id="remSuppPm" value="19:00"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn btn-primary" type="button" id="saveRemBtn">Zeiten speichern &amp; Benachrichtigung testen</button>
+        <button class="btn btn-ghost" type="button" id="exportRemIcsBtn">⏰ Tägliche iPhone-Erinnerung (.ics)</button>
+      </div>
+      <div id="remStatus" class="desc" style="margin-top:8px;color:#9ca3af"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: COMPETITIONS 2026 -->
+  <section id="tab-comps" class="tab-panel">
+    <div class="card" id="compDayCard" style="display:none;margin-bottom:14px;border-left:4px solid #e11d48;background:#16121b">
+      <h2>Wettkampftag-Modus · Trainer</h2>
+      <div class="desc">Kompaktansicht für die Halle (nur in der Trainer-Rolle sichtbar)</div>
+      <div class="row" style="margin-top:8px">
+        <div style="padding:10px;background:#0f1625;border-radius:8px;border:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase">Limit</div>
+          <div style="font-size:20px;font-weight:800;color:#fda4af">−47.0 kg</div>
+        </div>
+        <div style="padding:10px;background:#0f1625;border-radius:8px;border:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase">Routine</div>
+          <div style="font-size:13px;font-weight:600;color:#f3f4f6;margin-top:2px">Aufwärmen · Elektrolyte · Fokus auf Distanz &amp; Front-Leg</div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi" style="--kpi-color:#3b82f6">
+        <div class="label">Internat. Kämpfe (2026)</div>
+        <div class="val">14</div>
+        <div class="meta">6 Siege · 8 Niederlagen</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#10b981">
+        <div class="label">Win Rate (G/E-Turniere)</div>
+        <div class="val">42.9%</div>
+        <div class="meta">9 Events · Ø Platz 9.1</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#f59e0b">
+        <div class="label">Längste Siegesserie</div>
+        <div class="val">4</div>
+        <div class="meta">Lux Open 2026 (Gold)</div>
+      </div>
+      <div class="kpi" style="--kpi-color:#e11d48">
+        <div class="label">Top-Rivalin</div>
+        <div class="val" style="font-size:18px;margin-top:8px">A. F. Marzoa</div>
+        <div class="meta">Bilanz 0–2 (ESP)</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>Saisonbilanz 2026 (12 dokumentierte Turnierstarts)</h2>
+      <div class="desc">Quelle: <code>taekwondo.tv</code> (Stand 19.12.2026) &amp; Sponsoring-Dossier · 2 G-Medaillen (1× Gold, 1× Silber) + nationale/regionale Siege</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Datum</th><th>Turnier</th><th>Klasse</th><th>Resultat / Gegnerin</th></tr></thead>
+          <tbody>
+            <tr><td>06.02.2026</td><td>Austrian Open (G1)</td><td>−44 kg</td><td><span class="badge b-gray">Platz 17</span> · R32 L 0–2 vs. M. Menahem</td></tr>
+            <tr><td>13.03.2026</td><td>Dutch Open (G2)</td><td>−47 kg</td><td><span class="badge b-gray">Platz 9</span> · R16 L 0–2 vs. G. Kolovou</td></tr>
+            <tr><td>20.03.2026</td><td>Belgian Open (G1)</td><td>−47 kg</td><td><span class="badge b-gray">Platz 9</span> · R16 L 0–2 vs. F. Bay</td></tr>
+            <tr class="highlight"><td>22.05.2026</td><td><strong>Lux Open (G1)</strong></td><td>−47 kg</td><td><span class="badge b-gold">Platz 1 · Gold</span> · 4 Siege (Finale 2–0 vs. L. Walker)</td></tr>
+            <tr class="highlight"><td>30.05.2026</td><td><strong>International Cup Trophy</strong></td><td>−47 kg</td><td><span class="badge b-gold">Platz 1 · Gold</span> · (national/regional)</td></tr>
+            <tr><td>03.06.2026</td><td>WT President's Cup Europe</td><td>−47 kg</td><td><span class="badge b-gray">Platz 17</span> · R32 L 0–2 vs. A. F. Marzoa</td></tr>
+            <tr><td>03.07.2026</td><td>Solidarity Center Open (G1)</td><td>−47 kg</td><td><span class="badge b-blue">Platz 5</span> · VF L 0–2 vs. A. M. Chahine</td></tr>
+            <tr><td>03.09.2026</td><td><strong>Swiss Open (G2)</strong></td><td>−47 kg</td><td><span class="badge b-gray">Platz 2 · Silber</span> · 2 Siege (Finale 0–2 vs. V. Sanesi)</td></tr>
+            <tr class="highlight"><td>19.09.2026</td><td><strong>Wattwil Open</strong></td><td>−47 kg</td><td><span class="badge b-gold">Platz 1 · Gold</span> · (national/regional)</td></tr>
+            <tr class="highlight"><td>17.10.2026</td><td><strong>Kwan Open Kyorugi</strong> (Brüssel)</td><td>−51 kg</td><td><span class="badge b-gold">Platz 1 · Gold</span> · 3 Kämpfe: QF (R-527) → SF (B-534) → F (B-545)</td></tr>
+            <tr><td>25.11.2026</td><td><strong>European Cadet Championships</strong> (Bukarest)</td><td>−47 kg</td><td><span class="badge b-gray">Platz 17</span> · R32 L 0–2 vs. A. F. Marzoa</td></tr>
+            <tr><td>18.12.2026</td><td><strong>Krasniqi Open 2026</strong></td><td>−47 kg</td><td><span class="badge b-blue">Platz 5</span> · VF L 1–2 vs. S. Djuric</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Historische Gesamtbilanz seit 2022</h2>
+      <div class="desc">30 dokumentierte Turniere (inkl. national/regional) · 25 Medaillen · davon 2 internat. G-Medaillen 2026</div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Gold (17)</span><strong>68 % der Medaillen</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:68%;background:var(--gold)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Silber (4)</span><strong>16 % der Medaillen</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:16%;background:#cbd5e1"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Bronze (4)</span><strong>16 % der Medaillen</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:16%;background:#d97706"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Gegnerinnen-Analyse &amp; Gameplan</h2>
+      <div class="desc">Stärken, Schwächen &amp; Taktik-Notizen für Top-Gegnerinnen (Coach &amp; Athletin)</div>
+      <div id="opponentList" style="margin-bottom:14px"></div>
+      <form id="opponentForm">
+        <div class="row">
+          <div>
+            <label class="fl">Gegnerin &amp; Land</label>
+            <input type="text" spellcheck="true" lang="de" id="oName" placeholder="z. B. Alba Figueira Marzoa (ESP)" required>
+          </div>
+          <div>
+            <label class="fl">Bilanz / Turnier</label>
+            <input type="text" spellcheck="true" lang="de" id="oRecord" placeholder="z. B. 0–2 · EM Bukarest / President's Cup" required>
+          </div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="fl">Stärken / Schwächen / Gameplan</label>
+          <textarea spellcheck="true" lang="de" id="oPlan" placeholder="z. B. Distanz kontrollieren, Konter nach ihrem ersten Angriff..." required></textarea>
+        </div>
+        <button class="btn" type="submit">Analyse speichern</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 5: PLAN 2027 -->
+  <section id="tab-plan2027" class="tab-panel">
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Planung 2027 · History (Anmeldungen &amp; Absagen)</h2><button class="btn btn-ghost" type="button" id="exportIcsBtn" style="padding:6px 12px;font-size:12px">📅 In iPhone-Kalender (.ics)</button></div>
+      <div class="desc">Gmail-Verlauf + Trainer-Einträge (live synchronisiert)</div>
+      <div id="planHistoryFormWrap" style="display:none;margin-bottom:12px;padding:12px;background:#0f1625;border:1px solid var(--border);border-radius:10px">
+        <form id="planHistoryForm">
+          <div class="row">
+            <div><label class="fl">Anlass</label><input type="text" spellcheck="true" lang="de" id="phEvent" placeholder="z. B. Poissy Open E2" required></div>
+            <div><label class="fl">Datum</label><input type="date" id="phDate" required></div>
+          </div>
+          <div class="row">
+            <div><label class="fl">Status</label>
+              <select id="phStatus">
+                <option value="Angemeldet">Angemeldet</option>
+                <option value="Entschuldigt">Entschuldigt</option>
+                <option value="Storniert">Storniert</option>
+                <option value="Frist offen">Frist offen</option>
+                <option value="In Planung">In Planung</option>
+              </select>
+            </div>
+            <div><label class="fl">Durch wen / Notiz</label><input type="text" spellcheck="true" lang="de" id="phNote" placeholder="z. B. Bestätigt durch Trainer"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">History-Eintrag speichern</button>
+        </form>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Datum</th><th>Anlass</th><th>Status</th><th>Quelle / Notiz</th></tr></thead>
+          <tbody id="planHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Jahresplan 2027 (25 Termine)</h2>
+      <div class="desc">Quelle: offizielles PDF „Jahresplan 2027“ · filterbar nach Kategorie</div>
+      <div class="pills" id="planPills">
+        <button class="pill active" data-cat="Alle">Alle (25)</button>
+        <button class="pill" data-cat="Wettkampf">Wettkampf</button>
+        <button class="pill" data-cat="Lager">Lager</button>
+        <button class="pill" data-cat="Training">Training</button>
+        <button class="pill" data-cat="Kurs">Kurs / Info / Test</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Datum</th><th>Anlass</th><th>Kategorie</th><th>Teams</th><th>Ort / Hinweis</th></tr></thead>
+          <tbody id="planTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: HPT & LINKS -->
+  <section id="tab-hpt" class="tab-panel">
+    <div class="card" style="margin-bottom:14px">
+      <h2>HPT-Fortschritt · Vergleich (31.10.2026 vs. nächster Test)</h2>
+      <div class="desc">Ziel: Hüftadduktion-Differenz L/R unter 10% senken</div>
+      <form id="hptCompareForm" style="margin-bottom:12px">
+        <div class="row">
+          <div><label class="fl">Hüftadd. Links (N)</label><input type="number" id="hcAddL" placeholder="Baseline: 145 N" value="145"></div>
+          <div><label class="fl">Hüftadd. Rechts (N)</label><input type="number" id="hcAddR" placeholder="Baseline: 189 N" value="189"></div>
+          <div><label class="fl">Tappings (6s)</label><input type="number" id="hcTap" placeholder="Baseline: 103" value="103"></div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:8px">Vergleich speichern</button>
+      </form>
+      <div id="hptCompareResult" class="desc" style="color:#f3f4f6;font-weight:600"></div>
+    </div>
+    <div class="grid-equal" style="margin-bottom:14px">
+      <div class="card">
+        <h2>HPT-Testergebnisse · Helena (31.10. / 11.11.2026)</h2>
+        <div class="desc">Aus Peers PDF <code>Testbatterie Taekwondo Stevanovic Helena 31.10.26.pdf</code> · 167 cm · Beinlänge 88 cm · Testgewicht 48.0 kg</div>
+        <table>
+          <thead><tr><th>Test</th><th>Links</th><th>Rechts</th><th>Status / Ziel</th></tr></thead>
+          <tbody>
+            <tr><td>Y-Balance Composite</td><td><strong>97.7%</strong></td><td><strong>102.3%</strong></td><td><span class="badge b-green">≥ 94% ✓</span></td></tr>
+            <tr><td>Mod. Thomas (Hüftbeuger)</td><td>−15°</td><td>−15°</td><td><span class="badge b-green">&lt; 0° ✓</span></td></tr>
+            <tr><td>Hip Abduction</td><td>75°</td><td>75°</td><td><span class="badge b-green">&gt; 45° ✓</span></td></tr>
+            <tr><td>Straight Leg Raise</td><td>130°</td><td>130°</td><td><span class="badge b-green">≥ 90° ✓</span></td></tr>
+            <tr><td>Knee Ext. / Flex. (Diff.)</td><td>284 / 176 N</td><td>308 / 164 N</td><td><span class="badge b-green">8% / 7% ✓</span></td></tr>
+            <tr><td>Ex-Flex-Ratio</td><td>62%</td><td>53%</td><td><span class="badge b-gold">Ziel ≥ 60%</span></td></tr>
+            <tr class="highlight"><td><strong>Hip Adduction (N)</strong></td><td><strong>145 N</strong></td><td><strong>189 N</strong></td><td><span class="badge b-red">Diff. 23% ⚠️</span></td></tr>
+            <tr><td>Hip Abduction (N)</td><td>211 N</td><td>217 N</td><td><span class="badge b-green">Diff. 3% ✓</span></td></tr>
+            <tr><td>Tappings (10s gesamt)</td><td colspan="2"><strong>103</strong> (U-15 Ø 95 · U-13 Ø 97)</td><td><span class="badge b-green">Top-Wert ✓</span></td></tr>
+            <tr><td>Sprungkraft / LSI</td><td colspan="2">31.2 / 46.0 / 33.7 / 47.9 · LSI <strong>0%</strong></td><td><span class="badge b-green">Ausgeglichen</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Individuelle Schwerpunkte (2× / Woche)</h2>
+        <div class="desc">Aus der HPT-Auswertung – markiert als <strong>SEHR WICHTIG</strong></div>
+        <div class="deadline">
+          <div>
+            <div class="t">Kraft Hüftadduktoren einbeinig</div>
+            <div class="s">Links 3×12 · Rechts 1×12 (Dysbalance 23% ausgleichen)</div>
+          </div>
+          <span class="badge b-red">Priorität 1</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Leg curls Swissball</div>
+            <div class="s">Links 3×12 · Rechts 3×12 (Hamstrings &amp; Kniestabilität)</div>
+          </div>
+          <span class="badge b-red">Sehr wichtig</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Bridging 2-beinig</div>
+            <div class="s">3×12 Wiederholungen (Hüftstreckung &amp; Rumpf)</div>
+          </div>
+          <span class="badge b-red">Sehr wichtig</span>
+        </div>
+        <div class="deadline">
+          <div>
+            <div class="t">Kraft Hüftabduktoren</div>
+            <div class="s">Links 3×12 · Rechts 1×12 (Beinachsenstabilität)</div>
+          </div>
+          <span class="badge b-gold">Sehr wichtig</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-equal" style="margin-bottom:14px">
+      <div class="card">
+        <h2>HPT 2027 · Punkteberechnung (Peer Steinkellner)</h2>
+        <div class="desc">Kadetten-Gewichtung: <strong>100 % Test / 50 % Swiss Ranking</strong> (Entwicklung vor Ergebnis)</div>
+        <div class="bar-row">
+          <div class="bar-top"><span>Sprünge &amp; Tapping (4 Bereiche vs. 5-Jahres-Median)</span><strong>max. 40 Pkt.</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:40%;background:var(--accent)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span>Beweglichkeit (Seit- &amp; Spagat li/re · ≥160° = 20)</span><strong>max. 20 Pkt.</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:20%;background:var(--blue)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span>Technik (≥75 % = 20 · ≥60 % = 15)</span><strong>max. 20 Pkt.</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:20%;background:var(--gold)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span>Ausdauer (VO₂max nach Léger 1988 ≥ Median)</span><strong>20 / 0 Pkt.</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:20%;background:var(--green)"></div></div>
+        </div>
+        <div class="note-box">
+          <strong>Nächster HPT:</strong> 23.10.2027 in Gümligen · Individuelle Kraftmessung 2026 liegt als PDF in Peers E-Mail vom 27.11.2026 (<code>Testbatterie Taekwondo Stevanovic Helena 31.10.26.pdf</code>).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Daten teilen &amp; sichern</h2>
+        <div class="desc">Alle neuen Einträge (Feedback, Check-ins, Gewicht) werden lokal im Browser gespeichert. Per JSON kannst du den aktuellen Stand mit Trainern oder Eltern teilen.</div>
+        <div class="toolbar">
+          <button class="btn" id="exportBtn">Daten exportieren (JSON)</button>
+          <button class="btn btn-sec" id="importBtn">Daten importieren</button>
+          <input type="file" id="importFile" accept=".json" style="display:none">
+          <button class="btn btn-sec" id="resetBtn">Auf Startwerte zurücksetzen</button>
+        </div>
+        <div class="note-box" id="syncMsg">Bereit – Daten werden automatisch gespeichert.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Offizielle Referenz-Websites</h2>
+      <div class="desc">Alle wichtigen Portale für Club, Eltern, Trainer und Athletin</div>
+      <div class="links-grid">
+        <a class="link-card" href="https://ksdranking.taekwondo.ch/" target="_blank" rel="noopener">
+          <div class="lt">Swiss Taekwondo Ranking</div>
+          <div class="ls">Offizielle Rangliste &amp; Selektionspunkte</div>
+        </a>
+        <a class="link-card" href="https://taekwondo.ch/home.html" target="_blank" rel="noopener">
+          <div class="lt">Swiss Taekwondo</div>
+          <div class="ls">Verband, Kalender &amp; News</div>
+        </a>
+        <a class="link-card" href="https://europetaekwondo.org/" target="_blank" rel="noopener">
+          <div class="lt">Europe Taekwondo</div>
+          <div class="ls">WTE Events &amp; European Rankings</div>
+        </a>
+        <a class="link-card" href="https://www.worldtaekwondo.org/calendar/event-calendar/list?typeCd=TW&detailsKey=&year=2027&q=&shem=aimgspe,i3ppal," target="_blank" rel="noopener">
+          <div class="lt">World Taekwondo Calendar 2027</div>
+          <div class="ls">Internationaler Turnierkalender</div>
+        </a>
+        <a class="link-card" href="https://www.el-taekwondo.ch/" target="_blank" rel="noopener">
+          <div class="lt">EL Taekwondo Club Opfikon</div>
+          <div class="ls">Heimatclub &amp; TrainingsInfos</div>
+        </a>
+        <a class="link-card" href="https://tkd-hub.com/" target="_blank" rel="noopener">
+          <div class="lt">TKD Hub</div>
+          <div class="ls">Alle Taekwondo-Events an einem Ort</div>
+        </a>
+        <a class="link-card" href="https://taekwondo.tv/" target="_blank" rel="noopener">
+          <div class="lt">Taekwondo TV</div>
+          <div class="ls">Livestreams &amp; Kampfanalyse</div>
+        </a>
+        <a class="link-card" href="https://www.daedo.com/" target="_blank" rel="noopener">
+          <div class="lt">Daedo</div>
+          <div class="ls">Elektronische Schutzausrüstung &amp; Shop</div>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Live-Synchronisation (Supabase / Firebase) &amp; Login</h2>
+      <div class="desc">Optionales Backend für Echtzeit-Sync über Handy &amp; Laptop von Helena, Eltern &amp; Trainern</div>
+      <div class="row">
+        <div>
+          <label class="fl">Supabase Project URL</label>
+          <input type="url" id="syncUrl" placeholder="https://DEIN-PROJEKT.supabase.co">
+        </div>
+        <div>
+          <label class="fl">Anon Public Key</label>
+          <input type="text" spellcheck="true" lang="de" id="syncKey" placeholder="eyJhbGciOi...">
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" type="button" id="saveSyncCfg">Verbindung speichern</button>
+        <span class="desc" id="cloudSyncStatus" style="margin-bottom:0">Aktuell lokal gespeichert (Offline-Modus aktiv)</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Helena Stefanovic · Performance Hub 2027 · Jugendgerechtes Tracking für Athletin, Trainer &amp; Eltern · Keine sensiblen Live-Standorte oder Schuldaten enthalten.
+  </footer>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+  const STORAGE_KEY = 'helena_perf_hub_v4';
+
+  const DEFAULT_DATA = {
+    coachNotes: [
+            {
+        date: '2026-12-28',
+        author: 'Ehsan Naghibzadeh',
+        focus: 'Technik & Taktik',
+        score: '-',
+        note: 'Platzhalter: Kommentar / Fokus von Ehsan hier ergänzen.'
+      },
+      {
+        date: '2026-12-28',
+        author: 'Lisa Vogt',
+        focus: 'Technik & Taktik',
+        score: '-',
+        note: 'Platzhalter: Kommentar / Fokus von Lisa hier ergänzen.'
+      },
+      {
+        date: '2026-11-27',
+        author: 'Peer Steinkellner',
+        focus: 'Kraft & Athletik (HPT)',
+        score: 8,
+        note: 'Kraftmessergebnisse und individuelle Trainingsempfehlungen vom HPT (PDF Testbatterie 31.10.26) konsequent in den Wochenplan einbauen.'
+      }
+    ],
+    athleteLogs: [
+      {
+        date: '2026-12-27',
+        rpe: 6,
+        sleep: 9,
+        mood: 'Sehr gut – frisch & bereit',
+        note: 'Gutes Gefühl nach der Weihnachtspause. Freue mich auf das Wintercamp und den Team Day!'
+      }
+    ],
+    weights: [
+      { date: '2026-12-01', val: 48.3, by: 'Athletin', note: 'Vormittag (Abend: 48.8)' },
+      { date: '2026-12-02', val: 48.5, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-03', val: 48.2, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-04', val: 48.3, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-05', val: 47.7, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-06', val: 47.8, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-07', val: 47.9, by: 'Athletin', note: 'Vormittag (47.9–48.0)' },
+      { date: '2026-12-08', val: 47.9, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-09', val: 47.8, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-10', val: 48.2, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-11', val: 48.0, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-12', val: 48.2, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-13', val: 48.0, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-14', val: 47.4, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-15', val: 47.2, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-16', val: 47.6, by: 'Athletin', note: 'Vormittag (47.6–47.7)' },
+      { date: '2026-12-17', val: 47.6, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-18', val: 47.0, by: 'Athletin', note: 'Vormittag (Limit erreicht!)' },
+      { date: '2026-12-21', val: 47.8, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-24', val: 48.8, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-25', val: 48.2, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-26', val: 49.0, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-27', val: 48.3, by: 'Athletin', note: 'Vormittag' },
+      { date: '2026-12-28', val: 47.7, by: 'Athletin', note: 'Vormittag' }
+    ]
+  };
+
+  const RANKING_2026 = [
+    { m: 'Jan', pts: 0, rank: '#10' },
+    { m: 'Feb', pts: 0, rank: '#11' },
+    { m: 'Mär', pts: 0, rank: '#12' },
+    { m: 'Apr', pts: 0, rank: '#12' },
+    { m: 'Jun', pts: 33, rank: '#4' },
+    { m: 'Jul', pts: 33, rank: '#4' },
+    { m: 'Sep', pts: 59, rank: '#3' }
+  ];
+
+  const PLAN_2027 = [
+    { d: '04.01.–08.01.2027', n: 'Kyorugi Camp Friedrichshafen', c: 'Lager', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Friedrichshafen (DE)' },
+    { d: '09.01.2027', n: 'Team Day National Team', c: 'Kurs', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Biel (12:00–19:00)' },
+    { d: '12.01.2027', n: 'Info Parents and Athletes 20:00', c: 'Kurs', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Online' },
+    { d: '23.01.2027', n: 'HUB C Training', c: 'Training', t: 'Kadetten (HUB)', o: 'Gümligen' },
+    { d: '27.01.2027', n: 'Nutrition Workshop Online', c: 'Kurs', t: 'Kadetten, Junioren, Senioren, TPC', o: 'Online' },
+    { d: '06.02.–07.02.2027', n: 'Poissy Open E2', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Poissy (FR)' },
+    { d: '20.02.–21.02.2027', n: 'Insubria', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Busto Arsizio (IT)' },
+    { d: '06.03.2027', n: 'HUB C Training', c: 'Training', t: 'Kadetten (HUB)', o: 'Gümligen' },
+    { d: '20.03.2027', n: 'Strasbourg Open', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Strasbourg (FR)' },
+    { d: '10.04.–11.04.2027', n: 'HUB Cadets', c: 'Training', t: 'Kadetten (HUB)', o: 'Gümligen' },
+    { d: '24.04.2027', n: 'Kaiserwinkel ASKÖ Open', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Kössen (AT)' },
+    { d: '02.05.–07.05.2027', n: '3T Tenero (provisorisch)', c: 'Lager', t: 'Alle (HUB)', o: 'Tenero (tentative)' },
+    { d: '06.05.–09.05.2027', n: 'Kyorugi Camp Maria Alm', c: 'Lager', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Maria Alm (AT)' },
+    { d: '12.06.2027', n: 'HUB ALL', c: 'Training', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Gümligen' },
+    { d: '13.06.2027', n: 'Test Match ALL', c: 'Wettkampf', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Gümligen' },
+    { d: '03.07.2027', n: 'Int. Bodensee Cup', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Ravensburg (DE)' },
+    { d: '12.08.–15.08.2027', n: 'Tenero Training Camp', c: 'Lager', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Tenero' },
+    { d: '04.09.–05.09.2027', n: 'Swiss Open', c: 'Wettkampf', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'St. Gallen' },
+    { d: '18.09.2027', n: 'HUB C Training', c: 'Training', t: 'Kadetten (HUB)', o: 'Gümligen' },
+    { d: '26.09.–01.10.2027', n: '3T Tenero (Pflicht Kadetten/Jun.)', c: 'Lager', t: 'Alle (HUB)', o: 'Tenero', hi: true },
+    { d: '09.10.2027', n: 'Euregio', c: 'Wettkampf', t: 'Kadetten, TPC', o: 'Innsbruck (AT)' },
+    { d: '23.10.2027', n: 'High Performance Test', c: 'Kurs', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Gümligen', hi: true },
+    { d: '11.11.–13.11.2027', n: 'European Cadet Championships', c: 'Wettkampf', t: 'Kadetten, Club', o: 'Samokov (BG)', hi: true },
+    { d: '20.11.2027', n: 'HUB ALL', c: 'Training', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Gümligen' },
+    { d: '21.11.2027', n: 'Test Match ALL', c: 'Wettkampf', t: 'Kadetten, Junioren, Senioren (HUB)', o: 'Gümligen' }
+  ];
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+  const SUPABASE_URL = 'https://sxfbxafunrnuidfbaicf.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QHWhgkwQsRUhKACjlHqSuQ_yTrpcjPW';
+  const SB_ENDPOINT = SUPABASE_URL + '/rest/v1/helena_hub_state';
+
+  function setSyncStatus(msg, ok) {
+    const el = document.getElementById('cloudSyncStatus');
+    if (el) { el.textContent = msg; el.style.color = ok === true ? '#10b981' : ok === false ? '#fda4af' : '#9ca3af'; }
+  }
+
+  async function pushToSupabase(d) {
+    try {
+      const res = await fetch(SB_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({ id: 'main', data: d, updated_at: new Date().toISOString() })
+      });
+      if (res.ok) setSyncStatus('Live-Sync aktiv ✓ (zuletzt gespeichert: ' + new Date().toLocaleTimeString('de-CH') + ')', true);
+      else setSyncStatus('Sync-Hinweis: Tabelle helena_hub_state prüfen (' + res.status + ')', false);
+    } catch (e) {
+      setSyncStatus('Offline-Modus (Supabase nicht erreichbar)', false);
+    }
+  }
+
+  async function pullFromSupabase() {
+    try {
+      const res = await fetch(SB_ENDPOINT + '?id=eq.main&select=data', {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      });
+      if (!res.ok) { setSyncStatus('Sync-Hinweis: Tabelle helena_hub_state noch anlegen', false); return; }
+      const rows = await res.json();
+      if (rows && rows[0] && rows[0].data) {
+        state = Object.assign({}, state, rows[0].data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (typeof renderWeights === 'function') renderWeights();
+    if (typeof renderSuppWeek === 'function') renderSuppWeek();
+    if (typeof renderPlanHistory === 'function') renderPlanHistory();
+        if (typeof renderLogs === 'function') renderLogs();
+        if (typeof renderSupplements === 'function') renderSupplements();
+    if (typeof renderWeights === 'function') renderWeights();
+        if (typeof renderSuppWeek === 'function') renderSuppWeek();
+        if (typeof renderHptWeekly === 'function') renderHptWeekly();
+        if (typeof renderDailyMealSummary === 'function') renderDailyMealSummary();
+        if (typeof renderOpponents === 'function') renderOpponents();
+        if (typeof renderCountdown === 'function') renderCountdown();
+        setSyncStatus('Live-Sync aktiv ✓ (Daten aus Supabase geladen)', true);
+      } else {
+        setSyncStatus('Verbunden ✓ – erster Speicher-Vorgang legt den Stand an', true);
+      }
+    } catch (e) {
+      setSyncStatus('Offline-Modus (Supabase im Preview-Fenster blockiert)', false);
+    }
+  }
+
+  function saveData(d) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+    pushToSupabase(d);
+  }
+  let state = loadData();
+  if (Array.isArray(state.weights)) {
+    state.weights = state.weights.filter(w => w.date >= '2026-12-01');
+    saveData(state);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function fmtDate(iso) {
+    if (!iso || !iso.includes('-')) return iso;
+    const [y, m, d] = iso.split('-');
+    return `${d}.${m}.${y}`;
+  }
+
+  // Ranking SVG chart
+  function renderRankingChart() {
+    const W = 600, H = 220, padL = 44, padR = 24, padT = 26, padB = 42;
+    const xStep = (W - padL - padR) / (RANKING_2026.length - 1);
+    const maxP = 65;
+    const pts = RANKING_2026.map((d, i) => ({
+      x: padL + i * xStep,
+      y: padT + (1 - d.pts / maxP) * (H - padT - padB),
+      ...d
+    }));
+    const linePath = pts.map((p, i) => `${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const areaPath = `${linePath} L${pts[pts.length-1].x.toFixed(1)},${(H-padB).toFixed(1)} L${pts[0].x.toFixed(1)},${(H-padB).toFixed(1)} Z`;
+
+    const grid = [0, 20, 40, 60].map(v => {
+      const y = padT + (1 - v / maxP) * (H - padT - padB);
+      return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#1f2a44" stroke-dasharray="3,4"/>
+              <text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#9ca3af" font-size="11">${v}</text>`;
+    }).join('');
+
+    const dots = pts.map(p => `
+      <circle cx="${p.x}" cy="${p.y}" r="5" fill="#e11d48" stroke="#0a0e17" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#f3f4f6" font-size="11" font-weight="700">${p.pts} P.</text>
+      <text x="${p.x}" y="${H-padB+16}" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">${p.m}</text>
+      <text x="${p.x}" y="${H-padB+31}" text-anchor="middle" fill="#9ca3af" font-size="10.5">${p.rank}</text>
+    `).join('');
+
+    document.getElementById('rankingChart').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e11d48" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#e11d48" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <path d="${areaPath}" fill="url(#rkGrad)"/>
+        <path d="${linePath}" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round"/>
+        ${dots}
+      </svg>`;
+  }
+
+  // Weight SVG chart & table
+
+  const DEFAULT_PLAN_HISTORY = [
+    { date: '2026-11-05', event: '7th Swiss Taekwondo Camp', status: 'Angemeldet', note: 'Google Formular-Empfangsbestätigung' },
+    { date: '2026-12-15', event: 'Wintercamp Friedrichshafen (04.–08.01.27)', status: 'Frist offen', note: 'Frist 16.12.26 · ungesendete Mail an Peer' },
+    { date: '2026-12-18', event: 'Team Event Athletes (09.01.27, Biel)', status: 'Frist offen', note: 'Frist 28.12.26 · Microsoft-Formular' },
+    { date: '2026-12-27', event: 'Poissy Open E2 (06.–07.02.27)', status: 'In Planung', note: 'Frist 04.01.27 · Absprache Club-/TPC-Coach, dann Peer' }
+  ];
+
+  function renderPlanHistory() {
+    const body = document.getElementById('planHistoryBody');
+    if (!body) return;
+    if (!state.planHistory) state.planHistory = DEFAULT_PLAN_HISTORY.slice();
+    const badgeCls = st => st === 'Angemeldet' ? 'b-green' : st === 'Storniert' || st === 'Abgesagt' ? 'b-red' : st === 'Entschuldigt' ? 'b-gold' : st === 'Frist offen' ? 'b-gold' : 'b-blue';
+    body.innerHTML = [...state.planHistory].sort((a,b) => b.date.localeCompare(a.date)).map(h =>
+      '<tr><td>' + fmtDate(h.date) + '</td><td><strong>' + esc(h.event) + '</strong></td><td><span class="badge ' + badgeCls(h.status) + '">' + esc(h.status) + '</span></td><td>' + esc(h.note || '') + '</td></tr>'
+    ).join('');
+  }
+
+  const phForm = document.getElementById('planHistoryForm');
+  if (phForm) {
+    document.getElementById('phDate').value = new Date().toISOString().slice(0,10);
+    phForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!state.planHistory) state.planHistory = DEFAULT_PLAN_HISTORY.slice();
+      state.planHistory.unshift({
+        date: document.getElementById('phDate').value,
+        event: document.getElementById('phEvent').value.trim(),
+        status: document.getElementById('phStatus').value,
+        note: document.getElementById('phNote').value.trim()
+      });
+      saveData(state);
+      renderPlanHistory();
+  renderAmpel();
+  loadReminders();
+  renderHptCompare();
+      renderPlan();
+      phForm.reset();
+      document.getElementById('phDate').value = new Date().toISOString().slice(0,10);
+    });
+  }
+
+
+  function renderAmpel() {
+    const el = document.getElementById('ampelBar');
+    if (!el) return;
+    const wSorted = [...(state.weights || [])].sort((a,b) => b.date.localeCompare(a.date));
+    const latestW = wSorted[0] ? Number(wSorted[0].kg) : 47.7;
+    const diffW = (latestW - 47.0).toFixed(1);
+    const wCls = latestW <= 47.0 ? 'ampel-green' : latestW <= 47.9 ? 'ampel-gold' : 'ampel-red';
+
+    const today = new Date().toISOString().slice(0,10);
+    const daySupp = (state.supplements && state.supplements[today]) || {};
+    const doneS = SUPP_SLOTS.filter(sl => !!daySupp[sl.key]).length;
+    const sCls = doneS === SUPP_SLOTS.length ? 'ampel-green' : doneS >= 3 ? 'ampel-gold' : 'ampel-red';
+
+    let streak = 0;
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0,10);
+      const dd = (state.supplements && state.supplements[d]) || {};
+      if (SUPP_SLOTS.every(sl => !!dd[sl.key])) streak++;
+      else if (i > 0) break;
+    }
+
+    const daysLeft = Math.max(0, Math.ceil((new Date('2027-02-06T00:00:00') - new Date()) / 86400000));
+    el.innerHTML =
+      '<div class="ampel-card ' + wCls + '"><div class="albl">Gewicht aktuell</div><div class="aval">' + latestW.toFixed(1) + ' kg</div><div class="asub">Ziel −47.0 kg (' + (diffW > 0 ? '+' : '') + diffW + ' kg)</div></div>' +
+      '<div class="ampel-card ' + sCls + '"><div class="albl">Supplements heute</div><div class="aval">' + doneS + '/' + SUPP_SLOTS.length + '</div><div class="asub">🔥 Streak: ' + streak + ' Tag' + (streak === 1 ? '' : 'e') + ' komplett</div></div>' +
+      '<div class="ampel-card ampel-gold"><div class="albl">Nächstes Turnier</div><div class="aval">' + daysLeft + ' Tage</div><div class="asub">Poissy Open E2 · 06.02.2027</div></div>';
+  }
+
+
+  const HELENA_QUOTES = [
+    '🔥 Stark gemacht, Helena! Disziplin am Morgen macht dich auf der Matte unaufhaltbar.',
+    '💪 Super Einsatz! Jeder kleine Schritt bringt dich näher zu deinem Ziel.',
+    '🥋 Du bist eine Kämpferin – bleib fokussiert, ruhig und glaub an dich!',
+    '🏆 5× Schweizer Meisterin – dein Wille ist deine stärkste Technik!',
+    '✨ Top erledigt! Heute trainierst du mit vollem Herzen und klarem Kopf.',
+    '🌟 Großartig, Helena! Vertrauen in dich selbst ist der halbe Sieg.'
+  ];
+  let _toastTimer = null;
+  function showMotivationToast() {
+    const el = document.getElementById('motivationToast');
+    if (!el) return;
+    el.textContent = HELENA_QUOTES[Math.floor(Math.random() * HELENA_QUOTES.length)];
+    el.classList.add('show');
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+  }
+
+  function renderWeights() {
+    const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+    const latest = sorted[sorted.length - 1];
+    if (latest) {
+      document.getElementById('kpiWeight').textContent = `${latest.val.toFixed(1)} kg`;
+      const diff = (47.0 - latest.val).toFixed(1);
+      const status = latest.val <= 47.0 ? `im Limit (${diff} kg Puffer)` : `${Math.abs(diff)} kg über Limit`;
+      document.getElementById('kpiWeightMeta').textContent = `Zielklasse −47 kg · ${status}`;
+    }
+
+    const W = 580, H = 220, padL = 44, padR = 24, padT = 26, padB = 34;
+    const minW = 46.5, maxW = 49.5;
+    const yOf = v => padT + (1 - (Math.max(minW, Math.min(maxW, v)) - minW) / (maxW - minW)) * (H - padT - padB);
+    const xStep = sorted.length > 1 ? (W - padL - padR) / (sorted.length - 1) : 0;
+
+    const pts = sorted.map((d, i) => ({
+      x: sorted.length > 1 ? padL + i * xStep : W / 2,
+      y: yOf(d.val),
+      ...d
+    }));
+    const limitY = yOf(47.0);
+    const linePath = pts.map((p, i) => `${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+    const grid = [46.5, 47.0, 47.5, 48.0, 48.5, 49.0].map(v => {
+      const y = yOf(v);
+      return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${v===47.0?'#f59e0b':'#1f2a44'}" stroke-dasharray="${v===47.0?'6,4':'3,4'}" stroke-width="${v===47.0?1.8:1}"/>
+              <text x="${padL-7}" y="${y+4}" text-anchor="end" fill="${v===47.0?'#fcd34d':'#9ca3af'}" font-size="10.5">${v.toFixed(1)}</text>`;
+    }).join('');
+
+    const dots = pts.map(p => `
+      <circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.val<=47?'#10b981':(p.val<=48?'#f59e0b':'#e11d48')}" stroke="#0a0e17" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#f3f4f6" font-size="10.5" font-weight="700">${p.val.toFixed(1)}</text>
+      <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#9ca3af" font-size="10">${fmtDate(p.date).slice(0,5)}</text>
+    `).join('');
+
+    document.getElementById('weightChart').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        ${grid}
+        <text x="${W-padR}" y="${limitY-6}" text-anchor="end" fill="#fcd34d" font-size="10.5" font-weight="700">Limit 47.0 kg</text>
+        ${sorted.length > 1 ? `<path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+        ${dots}
+      </svg>`;
+
+    const visibleWeights = currentRole === 'Athletin' ? [...sorted].reverse().slice(0, 5) : [...sorted].reverse();
+    document.getElementById('weightTable').innerHTML = visibleWeights.map(w => {
+      const b = w.val <= 47.0 ? '<span class="badge b-green">OK</span>'
+              : w.val <= 48.0 ? '<span class="badge b-gold">Achtung</span>'
+              : '<span class="badge b-red">Über Limit</span>';
+      return `<tr><td>${fmtDate(w.date)}</td><td><strong>${w.val.toFixed(1)} kg</strong></td><td>${b}</td><td style="color:var(--muted);font-size:12px">${esc(w.by)}${w.note?' · '+esc(w.note):''}</td></tr>`;
+    }).join('');
+  }
+
+  // Logs rendering
+  function renderLogs() {
+    const cList = [...state.coachNotes].sort((a,b) => b.date.localeCompare(a.date));
+    document.getElementById('coachLog').innerHTML = cList.map(c => `
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-title">${esc(c.author)}</span>
+          <span class="badge b-blue">${esc(c.focus)} · ${esc(c.score)}/10</span>
+        </div>
+        <div class="log-meta">${fmtDate(c.date)}</div>
+        <div class="log-body" style="margin-top:4px">${esc(c.note)}</div>
+      </div>`).join('') || '<div class="desc">Noch keine Einträge.</div>';
+
+    if (cList[0]) {
+      const c = cList[0];
+      document.getElementById('latestCoachBox').innerHTML = `
+        <div class="log-item" style="margin-bottom:0">
+          <div class="log-head">
+            <span class="log-title">${esc(c.author)}</span>
+            <span class="badge b-gold">${esc(c.score)}/10</span>
+          </div>
+          <div class="log-meta">${fmtDate(c.date)} · ${esc(c.focus)}</div>
+          <div class="log-body" style="margin-top:6px">${esc(c.note)}</div>
+        </div>`;
+    }
+
+    const aList = [...state.athleteLogs].sort((a,b) => b.date.localeCompare(a.date));
+    document.getElementById('athleteLog').innerHTML = aList.map(a => `
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-title">Check-in · ${fmtDate(a.date)}</span>
+          <span class="badge b-green">${a.minutes ? esc(a.minutes) + ' Min. · ' : ''}RPE ${esc(a.rpe)}/10 · ${esc(a.sleep)}h Schlaf</span>
+        </div>
+        <div class="log-meta">${esc(a.mood)}</div>
+        ${a.note ? `<div class="log-body" style="margin-top:4px">${esc(a.note)}</div>` : ''}
+      </div>`).join('') || '<div class="desc">Noch keine Einträge.</div>';
+  }
+
+  // Plan 2027
+  function renderPlan(cat = 'Alle') {
+    const hiddenNames = (state.planHistory || [])
+      .filter(h => h.status === 'Entschuldigt' || h.status === 'Storniert' || h.status === 'Abgesagt')
+      .map(h => (h.event || '').toLowerCase().trim())
+      .filter(Boolean);
+    const activePlan = PLAN_2027.filter(p => !hiddenNames.some(hn => p.n.toLowerCase().includes(hn) || hn.includes(p.n.toLowerCase())));
+    const rows = cat === 'Alle' ? activePlan : activePlan.filter(p => p.c === cat);
+    document.getElementById('planTable').innerHTML = rows.map(p => {
+      const bc = p.c === 'Wettkampf' ? 'b-red' : p.c === 'Lager' ? 'b-blue' : p.c === 'Training' ? 'b-green' : 'b-gold';
+      return `<tr class="${p.hi?'highlight':''}">
+        <td style="white-space:nowrap">${p.d}${currentRole === 'Trainer' ? '<br><span style="display:inline-flex;gap:4px;margin-top:4px"><button type="button" class="pill" style="padding:2px 6px;font-size:10px;border-color:#10b981;color:#6ee7b7" data-ev="' + esc(p.n) + '" onclick="quickPlanStatus(this.dataset.ev,\'Angemeldet\')">✓</button><button type="button" class="pill" style="padding:2px 6px;font-size:10px;border-color:#f59e0b;color:#fcd34d" data-ev="' + esc(p.n) + '" onclick="quickPlanStatus(this.dataset.ev,\'Entschuldigt\')">Entsch.</button><button type="button" class="pill" style="padding:2px 6px;font-size:10px;border-color:#e11d48;color:#fda4af" data-ev="' + esc(p.n) + '" onclick="quickPlanStatus(this.dataset.ev,\'Storniert\')">Storn.</button></span>' : ''}</td>
+        <td><strong>${p.n}</strong></td>
+        <td><span class="badge ${bc}">${p.c}</span></td>
+        <td style="color:var(--muted);font-size:12px">${p.t}</td>
+        <td style="font-size:12px">${p.o}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Default date inputs to today
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('cDate').value = today;
+  document.getElementById('aDate').value = today;
+  document.getElementById('wDate').value = today;
+
+  let currentRole = 'Athletin';
+  function applyRoleVisibility(role) {
+    currentRole = role;
+    const isAth = role === 'Athletin';
+    const isCoach = role === 'Trainer';
+    const wf = document.getElementById('weightFormWrap');
+    const sc = document.getElementById('suppCard');
+    const me = document.getElementById('mealEditWrap');
+    if (wf) wf.style.display = isAth ? 'block' : 'none';
+    if (sc) sc.style.display = isAth ? 'block' : 'none';
+    const arc = document.getElementById('athleteRemindersCard');
+    if (arc) arc.style.display = isAth ? 'block' : 'none';
+    if (me) me.style.display = isCoach ? 'block' : 'none';
+    const phw = document.getElementById('planHistoryFormWrap');
+    if (phw) phw.style.display = isCoach ? 'block' : 'none';
+    const cdc = document.getElementById('compDayCard');
+    if (cdc) cdc.style.display = isCoach ? 'block' : 'none';
+    if (typeof renderPlan === 'function') renderPlan();
+    const cfc = document.getElementById('coachFormCard');
+    const afc = document.getElementById('athleteFormCard');
+    if (cfc) cfc.style.display = isCoach ? 'block' : 'none';
+    if (afc) afc.style.display = isAth ? 'block' : 'none';
+    if (typeof renderSupplements === 'function') renderSupplements();
+    const ssc = document.getElementById('suppStockCard');
+    if (ssc) ssc.style.display = role === 'Eltern' ? 'block' : 'none';
+    const rcd = document.getElementById('receiptCard');
+    if (rcd) rcd.style.display = role === 'Eltern' ? 'block' : 'none';
+    if (typeof renderReceipts === 'function') renderReceipts();
+  }
+
+  // Event listeners: Role switcher
+  function setActiveRole(role) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+    document.getElementById('activeRoleText').textContent = role;
+    applyRoleVisibility(role);
+    try { localStorage.setItem('hubDeviceRole', role); } catch (e) {}
+  }
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.role === 'Trainer' && currentRole !== 'Trainer' && sessionStorage.getItem('trainerOk') !== '1') {
+        const pin = prompt('Trainer-PIN eingeben (Standard: 2027):');
+        if (pin !== '2027') return;
+        sessionStorage.setItem('trainerOk', '1');
+      }
+      setActiveRole(btn.dataset.role);
+    });
+  });
+
+  // Event listeners: Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Event listeners: Plan filter
+  document.querySelectorAll('#planPills .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#planPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      renderPlan(p.dataset.cat);
+    });
+  });
+
+  // Forms
+  document.getElementById('coachForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.coachNotes.push({
+      date: document.getElementById('cDate').value,
+      author: document.getElementById('cAuthor').value,
+      focus: document.getElementById('cFocus').value,
+      score: Number(document.getElementById('cScore').value),
+      note: document.getElementById('cNote').value.trim()
+    });
+    saveData(state);
+    renderLogs();
+    e.target.reset();
+    document.getElementById('cDate').value = new Date().toISOString().slice(0,10);
+  });
+
+  document.getElementById('athleteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const dt = document.getElementById('aDate').value;
+    const grp = document.getElementById('aGroup');
+    const entry = {
+      date: dt,
+      group: grp ? grp.options[grp.selectedIndex].text : '',
+      minutes: Number(document.getElementById('aMinutes').value),
+      rpe: Number(document.getElementById('aRpe').value),
+      sleep: Number(document.getElementById('aSleep').value),
+      mood: document.getElementById('aMood').value,
+      note: document.getElementById('aNote').value.trim()
+    };
+    const idx = state.athleteNotes.findIndex(x => x.date === dt);
+    if (idx >= 0) state.athleteNotes[idx] = entry;
+    else state.athleteNotes.push(entry);
+    state.athleteNotes.sort((a,b) => b.date.localeCompare(a.date));
+    saveData(state);
+    renderLogs();
+    e.target.reset();
+    document.getElementById('aDate').value = today;
+    document.getElementById('aRpe').value = 7;
+    document.getElementById('aSleep').value = 8.5;
+  });
+
+  document.getElementById('weightForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.weights.push({
+      date: document.getElementById('wDate').value,
+      val: parseFloat(document.getElementById('wVal').value),
+      by: document.getElementById('wBy').value,
+      note: document.getElementById('wNote').value.trim()
+    });
+    saveData(state);
+    renderWeights();
+    showMotivationToast();
+  renderPlanHistory();
+    e.target.reset();
+    document.getElementById('wDate').value = today;
+  });
+
+  // Daily Supplements Checklist (6 slots)
+  const SUPP_SLOTS = [
+    { key: 'morgen', label: 'Morgen', items: 'Eisen, Vitamin B12' },
+    { key: 'mittag', label: 'Mittag', items: 'Omega 3, Vitamin C, Vitamin D' },
+    { key: 'vorTraining', label: 'Vor dem Training', items: 'L-Carnitin' },
+    { key: 'waehrendTraining', label: 'Während dem Training', items: 'Elektrolyten' },
+    { key: 'nachAbendessen', label: 'Abendessen', items: 'Magnesium' },
+    { key: 'vorSchlafen', label: 'Vor dem Schlafen', items: 'L-Arginin' }
+  ];
+  const suppDateEl = document.getElementById('suppDate');
+  if (suppDateEl) {
+    suppDateEl.value = today;
+  function renderSupplements() {
+      if (!state.supplements) state.supplements = {};
+      const d = (suppDateEl && suppDateEl.value) || today;
+      const day = state.supplements[d] || {};
+      const missing = SUPP_SLOTS.filter(s => !day[s.key]);
+      const done = SUPP_SLOTS.length - missing.length;
+      const st = document.getElementById('suppStatus');
+      if (st) {
+        st.textContent = `${done} / ${SUPP_SLOTS.length} erledigt`;
+        st.className = 'badge ' + (done === SUPP_SLOTS.length ? 'b-green' : done > 0 ? 'b-gold' : 'b-red');
+      }
+      const alertCard = document.getElementById('suppAlertCard');
+      const alertList = document.getElementById('suppAlertList');
+      if (alertCard && alertList) {
+        const showAlert = currentRole !== 'Athletin' && missing.length > 0;
+        alertCard.style.display = showAlert ? 'block' : 'none';
+        if (showAlert) {
+          alertList.innerHTML = missing.map(s => `<span class="badge b-red">${s.label}: ${s.items}</span>`).join('');
+        }
+      }
+      const grid = document.getElementById('suppGrid');
+      if (!grid) return;
+      grid.innerHTML = SUPP_SLOTS.map(s => {
+        const checked = !!day[s.key];
+        return `<button type="button" data-supp="${s.key}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:10px;border:1px solid ${checked?'#10b981':'#1f2a44'};background:${checked?'rgba(16,185,129,0.14)':'#0f1625'};color:#f3f4f6;cursor:pointer;font-size:13px;text-align:left;transition:all 0.15s">
+          <div>
+            <div style="font-weight:700">${s.label}</div>
+            <div style="font-size:11.5px;color:#9ca3af;margin-top:2px">${s.items}</div>
+          </div>
+          <span style="font-size:16px;flex-shrink:0">${checked?'✅':'⬜'}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('#suppGrid [data-supp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!state.supplements[d]) state.supplements[d] = {};
+          state.supplements[d][btn.dataset.supp] = !state.supplements[d][btn.dataset.supp];
+          saveData(state);
+          renderSupplements();
+          renderSuppStock();
+        });
+      });
+    }
+    suppDateEl.addEventListener('change', renderSupplements);
+    renderSupplements();
+  }
+
+  // Coach Meal Plan (4 meals)
+  const DEFAULT_MEALS = {
+    fruehstueck: '',
+    mittag: '',
+    vorTraining: '',
+    abendessen: '',
+    snack: ''
+  };
+  // Einmalige Bereinigung: alle alten Essensplan-Texte leeren (läuft nur einmal)
+  if (!state.mealPlanClearedV2) {
+    state.mealPlan = { fruehstueck: '', mittag: '', vorTraining: '', abendessen: '', snack: '' };
+    state.mealPlanClearedV2 = true;
+    saveData(state);
+  }
+  function renderDailyMealSummary() {
+    const el = document.getElementById('dailyMealSummary');
+    if (!el) return;
+    const mp = state.mealPlan || DEFAULT_MEALS;
+    const items = [
+      { t: 'Frühstück', v: mp.fruehstueck },
+      { t: 'Mittag', v: mp.mittag },
+      { t: 'Vor dem Training', v: mp.vorTraining },
+      { t: 'Abendessen', v: mp.abendessen },
+      { t: 'Zwischenmahlzeit', v: mp.snack }
+    ];
+    el.innerHTML = items.map(i => `
+      <div style="padding:8px 10px;border-radius:8px;background:#0f1625;border:1px solid var(--border);margin-bottom:7px">
+        <div style="font-size:11.5px;font-weight:700;color:#fcd34d;text-transform:uppercase;letter-spacing:0.4px">${i.t}</div>
+        <div style="font-size:12.5px;color:#e2e8f0;margin-top:2px">${esc(i.v || '—')}</div>
+      </div>`).join('');
+  }
+  renderDailyMealSummary();
+
+  const MEAL_DB = [
+    { key:'frueh', label:'Frühstück', target:'mealFruehstueck', items:[
+      'Müesli','Gekochtes Ei mit Avocado','Gekochtes Ei mit Tomaten','Gekochtes Ei mit Avocado und Tomaten',
+      'Gekochtes Ei mit Avocado und Gurke','Gekochtes Ei mit Früchten','Gekochtes Ei mit einer halben Banane und Pinienkernen',
+      'Gekochtes Ei mit zwei Datteln','Spiegelei','Zwei Spiegeleier','Spiegelei mit Toast','Spiegelei mit einem halben Apfel','Banane mit Erdnussbutter'
+    ]},
+    { key:'poulet', label:'Mittag · Poulet', target:'mealMittag', items:[
+      'Reis mit Poulet','Reis mit Poulet und Gemüse','Reis mit Poulet und Brokkoli','Kartoffeln mit Poulet',
+      'Kartoffeln mit Poulet und Gemüse','Kartoffeln mit Poulet und Brokkoli','Poulet mit Brokkoli','Poulet mit Salat'
+    ]},
+    { key:'fisch', label:'Mittag · Fisch', target:'mealMittag', items:[
+      'Reis mit Fisch','Reis mit Fisch und Brokkoli','Fisch mit Kartoffeln','Fisch mit Kartoffeln und Brokkoli','Fisch mit Gemüse'
+    ]},
+    { key:'fleisch', label:'Mittag · Fleisch', target:'mealMittag', items:[
+      'Reis mit Hackfleisch','Reis mit Hackfleisch und Gemüse','Spaghetti Bolognese','Spaghetti mit Hackfleisch',
+      'Lammfleisch mit Gemüse','Rindfleisch mit Kartoffeln und Brokkoli','Lammfleisch mit Kartoffeln und Brokkoli',
+      'Kartoffeln mit Fleisch und Paprika','Kartoffeln mit Fleisch und Brokkoli','Brokkoli mit Fleisch'
+    ]},
+    { key:'gem', label:'Mittag · Gemüse', target:'mealMittag', items:[
+      'Gekochte Kartoffeln mit Brokkoli und Tomaten'
+    ]},
+    { key:'vor', label:'Vor dem Training', target:'mealVorTraining', items:[
+      'Eine halbe Banane','Eine ganze Banane','Ein Apfel','Zwei Datteln','Zwei Datteln mit Mandeln',
+      'Zwei bis drei Datteln mit Mandeln','Datteln mit Nüssen','Zwei Mandeln','Mandeln mit Rosinen',
+      '30 g Rosinen mit 10 Mandeln','Eine halbe Banane oder zwei Datteln','Früchte nach Wahl'
+    ]},
+    { key:'salat', label:'Abend · Salate', target:'mealAbendessen', items:[
+      'Grüner Salat','Salat mit Poulet','Salat mit gekochtem Ei','Salat mit Fleisch',
+      'Tomatensalat mit Poulet und Mozzarella','Tomaten mit Avocado und Ei'
+    ]},
+    { key:'abend', label:'Abend · Gerichte', target:'mealAbendessen', items:[
+      'Fisch mit Gemüse','Fisch mit Kartoffeln und Brokkoli','Reis mit Fisch und Tomaten','Poulet mit Ofengemüse',
+      'Lammsteak mit gekochter Kartoffel','Hackfleisch mit Spaghetti','Gemüse aus dem Ofen'
+    ]},
+    { key:'snack', label:'Zwischenmahlzeit', target:'mealSnack', items:[
+      'Banane mit Erdnussbutter','Rosinen mit Mandeln','Datteln mit Mandeln','Datteln mit Nüssen',
+      'Zwei Datteln','Eine kleine Gurke','Karotte mit Gurke','Gurke mit Trauben','Früchte nach Wahl'
+    ]}
+  ];
+
+  function renderMealTabs() {
+    const tabs = document.getElementById('mealCatTabs');
+    if (!tabs) return;
+    tabs.innerHTML = MEAL_DB.map((c,idx) => '<button type="button" class="meal-tab'+(idx===0?' active':'')+'" data-key="'+c.key+'">'+c.label+'</button>').join('');
+    tabs.querySelectorAll('.meal-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        tabs.querySelectorAll('.meal-tab').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        renderMealButtons(b.dataset.key);
+      });
+    });
+    renderMealButtons(MEAL_DB[0].key);
+  }
+  function renderMealButtons(key) {
+    const grid = document.getElementById('mealButtonGrid');
+    if (!grid) return;
+    const cat = MEAL_DB.find(c=>c.key===key);
+    if (!cat) return;
+    grid.innerHTML = cat.items.map(it => {
+      const safe = it.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+      return '<button type="button" class="meal-btn" data-target="'+cat.target+'" data-val="'+safe+'">'+it+'</button>';
+    }).join('');
+    grid.querySelectorAll('.meal-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const ta = document.getElementById(b.dataset.target);
+        if (!ta) return;
+        const cur = ta.value.trim();
+        ta.value = cur ? cur + ' · ' + b.dataset.val : b.dataset.val;
+        ta.dispatchEvent(new Event('input'));
+        b.classList.add('picked');
+        setTimeout(()=>b.classList.remove('picked'), 400);
+      });
+    });
+  }
+
+  const mealFormEl = document.getElementById('mealForm');
+  if (mealFormEl) {
+    const mp = state.mealPlan || DEFAULT_MEALS;
+    document.getElementById('mealFruehstueck').value = mp.fruehstueck || '';
+    document.getElementById('mealMittag').value = mp.mittag || '';
+    document.getElementById('mealVorTraining').value = mp.vorTraining || '';
+    document.getElementById('mealAbendessen').value = mp.abendessen || '';
+    const msEl = document.getElementById('mealSnack'); if (msEl) msEl.value = mp.snack || '';
+    // Supplements, die automatisch an jede Mahlzeit angehängt werden (Arthro Forte & Shilajit pausiert)
+    const MEAL_SUPP = {
+      fruehstueck: 'Eisen, Vitamin B12',
+      mittag: 'Omega 3, Vitamin C, Vitamin D3',
+      vorTraining: 'L-Carnitin, Multi Salt (während dem Training)',
+      abendessen: 'Magnesium, L-Arginin (vor dem Schlafen)'
+    };
+    function withSupp(text, hint) {
+      const base = text.replace(/\s*·\s*Supplements:[\s\S]*$/, '').trim();
+      if (!base || !hint) return base;
+      return base + ' · Supplements: ' + hint;
+    }
+    mealFormEl.addEventListener('submit', e => {
+      e.preventDefault();
+      state.mealPlan = {
+        fruehstueck: withSupp(document.getElementById('mealFruehstueck').value.trim(), MEAL_SUPP.fruehstueck),
+        mittag: withSupp(document.getElementById('mealMittag').value.trim(), MEAL_SUPP.mittag),
+        vorTraining: withSupp(document.getElementById('mealVorTraining').value.trim(), MEAL_SUPP.vorTraining),
+        abendessen: withSupp(document.getElementById('mealAbendessen').value.trim(), MEAL_SUPP.abendessen),
+        snack: document.getElementById('mealSnack').value.trim()
+      };
+      saveData(state);
+      renderDailyMealSummary();
+      const m = document.getElementById('mealMsg');
+      m.textContent = 'Essensplan gespeichert!';
+      m.style.color = '#10b981';
+      setTimeout(() => { m.textContent = ''; }, 3000);
+    });
+  }
+
+  // Export / Import / Reset
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `helena_hub_backup_${today}.json`;
+    a.click();
+    document.getElementById('syncMsg').textContent = 'Backup exportiert! Du kannst die JSON-Datei per WhatsApp/E-Mail mit den Trainern teilen.';
+  });
+  document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const parsed = JSON.parse(r.result);
+        if (parsed.coachNotes && parsed.athleteLogs && parsed.weights) {
+          state = parsed; saveData(state); renderLogs(); renderWeights();
+          document.getElementById('syncMsg').textContent = 'Daten erfolgreich importiert!';
+        }
+      } catch (err) {
+        document.getElementById('syncMsg').textContent = 'Ungültige JSON-Datei.';
+      }
+    };
+    r.readAsText(f);
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveData(state); renderLogs(); renderWeights();
+    document.getElementById('syncMsg').textContent = 'Auf Startwerte zurückgesetzt.';
+  });
+
+  // Countdown to Poissy Open E2 (06.02.2027)
+  function renderCountdown() {
+    const target = new Date('2027-02-06T00:00:00');
+    const now = new Date();
+    const days = Math.max(0, Math.ceil((target - now) / 86400000));
+    const weeks = Math.max(0.5, days / 7);
+    const sorted = [...(state.weights || [])].sort((a,b) => a.date.localeCompare(b.date));
+    const curW = sorted.length ? sorted[sorted.length-1].val : 47.7;
+    const diff = curW - 47.0;
+    const pace = diff > 0 ? -(diff / weeks) : 0;
+    const dEl = document.getElementById('countdownDays');
+    const pEl = document.getElementById('countdownPace');
+    const sEl = document.getElementById('countdownSub');
+    if (dEl) dEl.textContent = days + ' Tage';
+    if (pEl) pEl.textContent = diff > 0 ? (pace.toFixed(2) + ' kg / Woche') : 'Im Limit (≤47.0 kg)';
+    if (sEl) sEl.textContent = 'Aktuell ' + curW.toFixed(1) + ' kg · Ziel −47.0 kg · Abstand: ' + (diff > 0 ? '+' + diff.toFixed(1) : diff.toFixed(1)) + ' kg';
+  }
+  renderCountdown();
+
+  // 7-day Supplements Compliance
+  function renderSuppWeek() {
+    const el = document.getElementById('suppWeekBar');
+    if (!el) return;
+    if (!state.supplements) state.supplements = {};
+    const rows = [];
+    const maxDays = currentRole === 'Athletin' ? 4 : 6;
+    for (let i = maxDays; i >= 0; i--) {
+      const dt = new Date(Date.now() - i * 86400000).toISOString().slice(0,10);
+      const day = state.supplements[dt] || {};
+      const done = SUPP_SLOTS.filter(sl => !!day[sl.key]).length;
+      const pct = Math.round((done / SUPP_SLOTS.length) * 100);
+      rows.push('<div class="bar-row" style="margin-bottom:7px"><div class="bar-top"><span>' + fmtDate(dt).slice(0,5) + '</span><strong>' + done + '/' + SUPP_SLOTS.length + ' (' + pct + '%)</strong></div><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%;background:' + (pct===100?'#10b981':pct>0?'#f59e0b':'#334155') + '"></div></div></div>');
+    }
+    el.innerHTML = rows.join('');
+  }
+  // ---- Supplement-Vorrat (Eltern & Trainer) ----
+  // slots: Haken in der Checkliste · manual: Einnahme wird per Button erfasst
+  const SUPP_PRODUCTS = [
+    { key: 'eisen', name: 'Eisen', slots: ['morgen'], start: 33 },
+    { key: 'b12', name: 'Vitamin B12', slots: ['morgen'], start: 57 },
+    { key: 'omega3', name: 'Omega 3', slots: ['mittag'], start: 174 },
+    { key: 'vitC', name: 'Vitamin C', slots: ['mittag'], start: 310 },
+    { key: 'vitD', name: 'Vitamin D3', slots: ['mittag'], start: 27 },
+    { key: 'carnitin', name: 'L-Carnitin', slots: ['vorTraining'], start: 250 },
+    { key: 'elektrolyt', name: 'Multi Salt (Elektrolyten)', slots: ['waehrendTraining'], start: 90 },
+    { key: 'magnesium', name: 'Magnesium', slots: ['nachAbendessen'], start: 233 },
+    { key: 'arginin', name: 'L-Arginin', slots: ['vorSchlafen'], start: 250 },
+    // pausiert: Absprache mit Coach ausstehend (Daten bleiben gespeichert, auf false setzen zum Einblenden)
+    { key: 'arthro', name: 'Arthro Forte', slots: [], manual: true, start: 100, pausiert: true },
+    { key: 'shilajit', name: 'Shilajit', slots: [], manual: true, start: 60, pausiert: true }
+  ];
+  function suppUsedSince(prod, since) {
+    let n = 0;
+    const sup = state.supplements || {};
+    Object.keys(sup).forEach(d => {
+      if (since && d < since) return;
+      prod.slots.forEach(sl => { if (sup[d] && sup[d][sl]) n++; });
+    });
+    const man = ((state.suppManual || {})[prod.key]) || [];
+    man.forEach(d => { if (!since || d >= since) n++; });
+    return n;
+  }
+  function suppRemaining(prod) {
+    const st = (state.suppStock || {})[prod.key];
+    if (!st || st.start === '' || st.start == null) return null;
+    return Math.max(0, Number(st.start) - suppUsedSince(prod, st.since));
+  }
+  function renderSuppStock() {
+    const body = document.getElementById('suppStockBody');
+    if (!body) return;
+    if (!state.suppStock) state.suppStock = {};
+    if (!state.suppManual) state.suppManual = {};
+    if (!state.suppStockSeeded) {
+      // Startbestand aus der Erfassung vom 28.12.2026
+      SUPP_PRODUCTS.forEach(prod => { state.suppStock[prod.key] = { start: prod.start, since: today }; });
+      state.suppStockSeeded = true;
+      saveData(state);
+    }
+    body.innerHTML = SUPP_PRODUCTS.filter(prod => !prod.pausiert).map(prod => {
+      const st = state.suppStock[prod.key];
+      const rem = suppRemaining(prod);
+      let badge, label;
+      if (rem === null) { badge = 'b-gray'; label = 'Bestand noch nicht eingetragen'; }
+      else if (rem === 0) { badge = 'b-red'; label = 'leer · sofort bestellen'; }
+      else if (rem <= 3) { badge = 'b-red'; label = 'nur noch ' + rem + ' · jetzt bestellen'; }
+      else if (rem <= 7) { badge = 'b-gold'; label = 'nur noch ' + rem + ' · bald bestellen'; }
+      else { badge = 'b-green'; label = 'noch ' + rem + ' Portionen'; }
+      const since = st && st.since ? 'Bestand gezählt am ' + fmtDate(st.since).slice(0,5) : '';
+      const doneToday = ((state.suppManual || {})[prod.key] || []).indexOf(today) >= 0;
+      const manualBtn = prod.manual
+        ? (doneToday
+          ? '<span style="padding:8px 10px;font-size:12px;color:#10b981">✓ heute erfasst</span>'
+          : '<button type="button" data-manual="' + prod.key + '" style="padding:8px 10px;border-radius:8px;border:1px solid #f59e0b;background:rgba(245,158,11,0.12);color:#f3f4f6;cursor:pointer">−1 genommen</button>')
+        : '';
+      return '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1f2a44">' +
+        '<div><div style="font-weight:700">' + prod.name + '</div>' +
+        '<span class="badge ' + badge + '" style="margin-top:4px">' + label + '</span>' +
+        '<div style="font-size:11px;color:#9ca3af;margin-top:3px">' + since + '</div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
+        '<input type="number" min="0" inputmode="numeric" id="stockIn_' + prod.key + '" placeholder="Bestand" style="width:86px">' +
+        '<button type="button" data-stock="' + prod.key + '" style="padding:8px 12px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.14);color:#f3f4f6;cursor:pointer">Speichern</button>' +
+        manualBtn +
+        '</div></div>';
+    }).join('');
+    body.querySelectorAll('[data-stock]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.stock;
+        const v = document.getElementById('stockIn_' + key).value;
+        if (v === '') return;
+        state.suppStock[key] = { start: Number(v), since: today };
+        saveData(state);
+        renderSuppStock();
+      });
+    });
+    body.querySelectorAll('[data-manual]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.manual;
+        if (!state.suppManual[key]) state.suppManual[key] = [];
+        if (state.suppManual[key].indexOf(today) < 0) state.suppManual[key].push(today);
+        saveData(state);
+        renderSuppStock();
+      });
+    });
+  }
+  renderSuppStock();
+
+  // ---- Eltern-Buchhaltung · Belege ----
+  function bkPassword() { return 'Eltern2027'; }
+  function bkCats() { return ['Hotel', 'Benzin / Transport', 'Essen', 'Startgeld / Anmeldung', 'Physio / Medizin', 'Material', 'Sonstiges']; }
+  function bkEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function bkEventOptions() {
+    const set = [];
+    document.querySelectorAll('#tab-plan2027 table tbody tr, #tab-comps table tbody tr').forEach(tr => {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 2) return;
+      const d = tds[0].textContent.trim(), n = tds[1].textContent.trim();
+      if (d && n && d.length < 40) { const v = d + ' · ' + n; if (set.indexOf(v) < 0) set.push(v); }
+    });
+    set.push('Allgemein / ohne Turnier');
+    return set;
+  }
+  function bkCompress(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const max = 1024, k = Math.min(1, max / Math.max(img.width, img.height));
+          const w = Math.round(img.width * k), h = Math.round(img.height * k);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function renderReceipts() {
+    const lock = document.getElementById('bkLock'), body = document.getElementById('bkBody');
+    if (!lock || !body) return;
+    const unlocked = sessionStorage.getItem('bkUnlocked') === '1';
+    lock.style.display = unlocked ? 'none' : 'block';
+    body.style.display = unlocked ? 'block' : 'none';
+    if (!unlocked) return;
+    if (!state.receipts) state.receipts = [];
+    const evSel = document.getElementById('bkEvent'), catSel = document.getElementById('bkCat');
+    if (evSel && !evSel.options.length) bkEventOptions().forEach(v => evSel.add(new Option(v, v)));
+    if (catSel && !catSel.options.length) bkCats().forEach(v => catSel.add(new Option(v, v)));
+    const dateEl = document.getElementById('bkDate');
+    if (dateEl && !dateEl.value) dateEl.value = today;
+    const groups = {};
+    state.receipts.forEach(r => { (groups[r.event] = groups[r.event] || []).push(r); });
+    let grand = 0;
+    const html = Object.keys(groups).sort().map(ev => {
+      const items = groups[ev].slice().sort((x, y) => (x.date < y.date ? -1 : 1));
+      const sum = items.reduce((t, r) => t + (Number(r.amount) || 0), 0);
+      grand += sum;
+      const rows = items.map(r =>
+        '<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1f2a44">' +
+        (r.photo ? '<a href="' + r.photo + '" target="_blank" rel="noopener"><img src="' + r.photo + '" alt="Beleg" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid #1f2a44"></a>' : '<div style="width:52px;height:52px;border-radius:6px;background:#0f1625;border:1px dashed #334155"></div>') +
+        '<div><div style="font-weight:600">' + bkEsc(r.cat) + ' · ' + fmtDate(r.date) + '</div>' +
+        '<div style="font-size:12px;color:#9ca3af">' + bkEsc(r.note) + '</div></div>' +
+        '<div style="text-align:right"><div style="font-weight:700">CHF ' + Number(r.amount).toFixed(2) + '</div>' +
+        '<button type="button" data-bk-del="' + r.id + '" style="margin-top:4px;font-size:11px;background:none;border:none;color:#fda4af;cursor:pointer">löschen</button></div></div>'
+      ).join('');
+      return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-weight:700;color:#fcd34d"><span>' + bkEsc(ev) + '</span><span>CHF ' + sum.toFixed(2) + '</span></div>' + rows + '</div>';
+    }).join('');
+    document.getElementById('bkTotal').textContent = 'Gesamt: CHF ' + grand.toFixed(2) + ' · ' + state.receipts.length + ' Belege';
+    document.getElementById('bkList').innerHTML = html || '<div style="font-size:12px;color:#9ca3af">Noch keine Belege erfasst.</div>';
+    document.querySelectorAll('#bkList [data-bk-del]').forEach(b => b.addEventListener('click', () => {
+      if (!confirm('Beleg wirklich löschen?')) return;
+      state.receipts = state.receipts.filter(r => r.id !== b.dataset.bkDel);
+      saveData(state);
+      renderReceipts();
+    }));
+  }
+  (function bkInit() {
+    const unl = document.getElementById('bkUnlockBtn');
+    if (!unl) return;
+    unl.addEventListener('click', () => {
+      if (document.getElementById('bkPw').value === bkPassword()) {
+        sessionStorage.setItem('bkUnlocked', '1');
+        document.getElementById('bkPw').value = '';
+        document.getElementById('bkPwMsg').textContent = '';
+        renderReceipts();
+      } else {
+        document.getElementById('bkPwMsg').textContent = 'Falsches Passwort';
+      }
+    });
+    document.getElementById('bkLockBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('bkUnlocked');
+      renderReceipts();
+    });
+    document.getElementById('bkForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = document.getElementById('bkMsg');
+      const file = document.getElementById('bkPhoto').files[0];
+      let photo = '';
+      try { if (file) photo = await bkCompress(file); } catch (err) { msg.style.color = '#fda4af'; msg.textContent = 'Foto konnte nicht gelesen werden.'; return; }
+      if (!state.receipts) state.receipts = [];
+      const rec = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById('bkDate').value,
+        event: document.getElementById('bkEvent').value,
+        cat: document.getElementById('bkCat').value,
+        amount: Number(document.getElementById('bkAmount').value),
+        note: document.getElementById('bkNote').value.trim(),
+        photo: photo
+      };
+      state.receipts.push(rec);
+      try { saveData(state); }
+      catch (err) {
+        state.receipts.pop();
+        msg.style.color = '#fda4af';
+        msg.textContent = 'Speicher voll – bitte weniger oder kleinere Fotos speichern.';
+        return;
+      }
+      msg.style.color = '#10b981';
+      msg.textContent = 'Beleg gespeichert ✓';
+      document.getElementById('bkAmount').value = '';
+      document.getElementById('bkNote').value = '';
+      document.getElementById('bkPhoto').value = '';
+      renderReceipts();
+    });
+  })();
+
+  renderSuppWeek();
+
+  // HPT Weekly Checklist (4 exercises, 2x per week)
+  const HPT_EX = [
+    { key: 'add', label: 'Hüftadduktoren einbeinig (li 3×12 / re 1×12)' },
+    { key: 'legcurl', label: 'Leg curls Swissball (3×12 li & re)' },
+    { key: 'bridge', label: 'Bridging 2-beinig (3×12)' },
+    { key: 'abd', label: 'Kraft Hüftabduktoren (li 3×12 / re 1×12)' }
+  ];
+  function renderHptWeekly() {
+    const el = document.getElementById('hptWeeklyGrid');
+    if (!el) return;
+    if (!state.hptWeekly) state.hptWeekly = {};
+    el.innerHTML = HPT_EX.map(ex => {
+      const s1 = !!state.hptWeekly[ex.key + '_1'];
+      const s2 = !!state.hptWeekly[ex.key + '_2'];
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;background:#0f1625;border:1px solid var(--border)">'
+        + '<span style="font-size:12.5px;font-weight:600">' + ex.label + '</span>'
+        + '<span style="display:flex;gap:6px">'
+        + '<button type="button" data-hpt="' + ex.key + '_1" class="badge ' + (s1?'b-green':'b-gray') + '" style="cursor:pointer;border:none">1× ' + (s1?'✓':'○') + '</button>'
+        + '<button type="button" data-hpt="' + ex.key + '_2" class="badge ' + (s2?'b-green':'b-gray') + '" style="cursor:pointer;border:none">2× ' + (s2?'✓':'○') + '</button>'
+        + '</span></div>';
+    }).join('');
+    el.querySelectorAll('[data-hpt]').forEach(b => b.addEventListener('click', () => {
+      state.hptWeekly[b.dataset.hpt] = !state.hptWeekly[b.dataset.hpt];
+      saveData(state);
+      renderHptWeekly();
+    }));
+  }
+  renderHptWeekly();
+
+  // Opponent Analysis
+  const DEFAULT_OPPONENTS = [
+    { name: 'Alba Figueira Marzoa (ESP)', record: '0–2 · WT President\'s Cup & EM Bukarest', plan: 'Sehr aktiv in der ersten Runde. Distanz aktiv halten, nicht in ihren Rhythmus fallen, sauberer Konter auf Front-Leg.' },
+    { name: 'Sanja Djuric', record: '1–2 · Krasniqi Open 2026 (Viertelfinale)', plan: 'Knappes Duell (1–2). Entscheidende dritte Runde über Ausdauer & klare Kopftreffer-Chancen lösen.' }
+  ];
+  function renderOpponents() {
+    const el = document.getElementById('opponentList');
+    if (!el) return;
+    if (!state.opponents) state.opponents = DEFAULT_OPPONENTS;
+    el.innerHTML = state.opponents.map(o => '<div class="log-item"><div class="log-head"><span class="log-title">' + esc(o.name) + '</span><span class="badge b-gold">' + esc(o.record) + '</span></div><div class="log-body">' + esc(o.plan) + '</div></div>').join('');
+  }
+  renderOpponents();
+  const oppForm = document.getElementById('opponentForm');
+  if (oppForm) {
+    oppForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!state.opponents) state.opponents = [];
+      state.opponents.unshift({
+        name: document.getElementById('oName').value.trim(),
+        record: document.getElementById('oRecord').value.trim(),
+        plan: document.getElementById('oPlan').value.trim()
+      });
+      saveData(state);
+      renderOpponents();
+      e.target.reset();
+    });
+  }
+
+  // Cloud-Sync Config save
+  const syncBtn = document.getElementById('saveSyncCfg');
+  if (syncBtn) {
+    const cfg = JSON.parse(localStorage.getItem('helena_sync_cfg') || '{}');
+    if (cfg.url) document.getElementById('syncUrl').value = cfg.url;
+    if (cfg.key) document.getElementById('syncKey').value = cfg.key;
+    syncBtn.addEventListener('click', () => {
+      const url = document.getElementById('syncUrl').value.trim();
+      const key = document.getElementById('syncKey').value.trim();
+      localStorage.setItem('helena_sync_cfg', JSON.stringify({ url, key }));
+      document.getElementById('cloudSyncStatus').textContent = (url && key) ? 'Konfiguration gespeichert – bereit für Live-Sync.' : 'Bitte URL und Key eintragen.';
+    });
+  }
+
+
+  window.quickPlanStatus = function(eventName, status) {
+    if (!state.planHistory) state.planHistory = DEFAULT_PLAN_HISTORY.slice();
+    const who = prompt(status + ' – Durch wen / Notiz (optional):', 'Trainer');
+    if (who === null) return;
+    state.planHistory.unshift({
+      date: new Date().toISOString().slice(0,10),
+      event: eventName,
+      status: status,
+      note: who.trim() || 'Trainer'
+    });
+    saveData(state);
+    renderPlanHistory();
+    renderPlan();
+  };
+
+  function renderHptCompare() {
+    const out = document.getElementById('hptCompareResult');
+    if (!out) return;
+    const hc = state.hptCompare || { addL: 145, addR: 189, tap: 103 };
+    const mx = Math.max(hc.addL, hc.addR, 1);
+    const diffPct = Math.round((Math.abs(hc.addR - hc.addL) / mx) * 100);
+    const statusTxt = diffPct <= 10 ? '✓ Ziel erreicht (≤10%)' : '⚠️ Noch über 10% Ziel';
+    out.innerHTML = 'Hüftadduktion: L <strong>' + hc.addL + ' N</strong> / R <strong>' + hc.addR + ' N</strong> → Differenz: <strong>' + diffPct + '%</strong> (' + statusTxt + ') · Tappings: <strong>' + hc.tap + '</strong> (Baseline: 103)';
+  }
+  const hcf = document.getElementById('hptCompareForm');
+  if (hcf) {
+    hcf.addEventListener('submit', e => {
+      e.preventDefault();
+      state.hptCompare = {
+        addL: Number(document.getElementById('hcAddL').value) || 0,
+        addR: Number(document.getElementById('hcAddR').value) || 0,
+        tap: Number(document.getElementById('hcTap').value) || 0
+      };
+      saveData(state);
+      renderHptCompare();
+    });
+  }
+
+  const icsBtn = document.getElementById('exportIcsBtn');
+  if (icsBtn) {
+    icsBtn.addEventListener('click', () => {
+      const hidden = (state.planHistory || [])
+        .filter(h => h.status === 'Entschuldigt' || h.status === 'Storniert' || h.status === 'Abgesagt')
+        .map(h => (h.event || '').toLowerCase().trim()).filter(Boolean);
+      const active = PLAN_2027.filter(p => !hidden.some(hn => p.n.toLowerCase().includes(hn) || hn.includes(p.n.toLowerCase())));
+      let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Helena Performance Hub//DE\r\n';
+      active.forEach((p, idx) => {
+        const m = p.d.match(/(\d{2})\.(\d{2})\.(\d{4})/);
+        if (!m) return;
+        const ds = m[3] + m[2] + m[1];
+        ics += 'BEGIN:VEVENT\r\nUID:helena-2027-' + idx + '@hub\r\nDTSTART;VALUE=DATE:' + ds + '\r\nSUMMARY:' + p.n.replace(/,/g,' ') + '\r\nLOCATION:' + (p.o||'').replace(/,/g,' ') + '\r\nDESCRIPTION:' + p.c + ' · ' + p.t + '\r\nEND:VEVENT\r\n';
+      });
+      ics += 'END:VCALENDAR';
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'helena_2027_kalender.ics';
+      a.click();
+    });
+  }
+
+
+  const tnEl = document.getElementById('trainerNutritionNote');
+  const tnBtn = document.getElementById('saveNutritionNoteBtn');
+  if (tnEl && state.trainerNutritionNote) tnEl.value = state.trainerNutritionNote;
+  if (tnBtn && tnEl) {
+    tnBtn.addEventListener('click', () => {
+      state.trainerNutritionNote = tnEl.value.trim();
+      saveData(state);
+      tnBtn.textContent = 'Gespeichert ✓';
+      setTimeout(() => { tnBtn.textContent = 'Notiz speichern'; }, 1200);
+    });
+  }
+
+
+  function loadReminders() {
+    const r = state.reminders || { weight: '07:00', am: '07:30', noon: '12:30', pm: '19:00' };
+    if (document.getElementById('remWeight')) document.getElementById('remWeight').value = r.weight;
+    if (document.getElementById('remSuppAm')) document.getElementById('remSuppAm').value = r.am;
+    if (document.getElementById('remSuppNoon')) document.getElementById('remSuppNoon').value = r.noon;
+    if (document.getElementById('remSuppPm')) document.getElementById('remSuppPm').value = r.pm;
+  }
+  const saveRemBtn = document.getElementById('saveRemBtn');
+  if (saveRemBtn) {
+    saveRemBtn.addEventListener('click', async () => {
+      state.reminders = {
+        weight: document.getElementById('remWeight').value || '07:00',
+        am: document.getElementById('remSuppAm').value || '07:30',
+        noon: document.getElementById('remSuppNoon').value || '12:30',
+        pm: document.getElementById('remSuppPm').value || '19:00'
+      };
+      saveData(state);
+      const st = document.getElementById('remStatus');
+      if ('Notification' in window) {
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          new Notification('Helena Performance Hub', { body: 'Erinnerungen aktiv ✓ (Gewicht: ' + state.reminders.weight + ')' });
+          if (st) st.textContent = 'Zeiten gespeichert ✓ · Browser-Benachrichtigungen aktiv!';
+        } else {
+          if (st) st.textContent = 'Zeiten gespeichert ✓ · Für zuverlässige iPhone-Alarme nutze den .ics-Button.';
+        }
+      } else {
+        if (st) st.textContent = 'Zeiten gespeichert ✓ · Nutze den .ics-Button für iPhone-Alarme.';
+      }
+    });
+  }
+  const expRemBtn = document.getElementById('exportRemIcsBtn');
+  if (expRemBtn) {
+    expRemBtn.addEventListener('click', () => {
+      const r = state.reminders || { weight: '07:00', am: '07:30', noon: '12:30', pm: '19:00' };
+      const today = new Date().toISOString().slice(0,10).replace(/-/g,'');
+      const items = [
+        { t: r.weight, name: 'Morgengewicht eintragen (Helena Hub)' },
+        { t: r.am, name: 'Supplements Morgen: Eisen & Vitamin B12' },
+        { t: r.noon, name: 'Supplements Mittag: Omega 3, Vit C & D' },
+        { t: r.pm, name: 'Supplements Abend: Magnesium' }
+      ];
+      let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Helena Hub Reminders//DE\r\n';
+      items.forEach((it, i) => {
+        const hhmm = (it.t || '07:00').replace(':','') + '00';
+        ics += 'BEGIN:VEVENT\r\nUID:helena-rem-' + i + '@hub\r\nDTSTART:' + today + 'T' + hhmm + '\r\nRRULE:FREQ=DAILY\r\nSUMMARY:' + it.name + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:' + it.name + '\r\nEND:VALARM\r\nEND:VEVENT\r\n';
+      });
+      ics += 'END:VCALENDAR';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'helena_erinnerungen.ics';
+      a.click();
+    });
+  }
+
+  // Initial render
+  renderRankingChart();
+  renderWeights();
+  renderLogs();
+  renderPlan();
+  renderMealTabs();
+  const agEl = document.getElementById('aGroup');
+  if (agEl) agEl.addEventListener('change', () => {
+    const mEl = document.getElementById('aMinutes');
+    if (mEl) mEl.value = agEl.value;
+  });
+  // Gerät merkt sich die Rolle: beim Öffnen startet die zuletzt gewählte Rolle
+  (function startWithDeviceRole() {
+    let r = 'Athletin';
+    try { r = localStorage.getItem('hubDeviceRole') || 'Athletin'; } catch (e) {}
+    if (!['Athletin', 'Eltern', 'Trainer'].includes(r)) r = 'Athletin';
+    if (r === 'Trainer' && sessionStorage.getItem('trainerOk') !== '1') {
+      const pin = prompt('Trainer-PIN eingeben (Standard: 2027):');
+      if (pin === '2027') sessionStorage.setItem('trainerOk', '1');
+      else r = 'Athletin';
+    }
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === r));
+    document.getElementById('activeRoleText').textContent = r;
+    applyRoleVisibility(r);
+    try { localStorage.setItem('hubDeviceRole', r); } catch (e) {}
+  })();
+  const suEl = document.getElementById('syncUrl');
+  const skEl = document.getElementById('syncKey');
+  if (suEl) suEl.value = SUPABASE_URL;
+  if (skEl) skEl.value = SUPABASE_KEY;
+  pullFromSupabase();
+  const msb = document.getElementById('manualSyncBtn');
+  if (msb) msb.addEventListener('click', () => {
+    msb.textContent = '↻ Lädt...';
+    pullFromSupabase().finally(() => { setTimeout(() => { msb.textContent = '↻ Sync'; }, 600); });
+  });
+})();
+</script>
+  <div id="motivationToast" onclick="this.classList.remove('show')"></div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71bdb61fe78f798',t:'MTc5ODU3OTMxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71bdb61fe78f798',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
