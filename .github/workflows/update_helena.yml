@@ -20,6 +20,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Playwright and browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
       - name: Run update script
         run: python3 update_helena.py
 
