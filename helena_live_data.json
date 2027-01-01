@@ -1,9 +1,19 @@
 {
-  "updated_at": "2027-01-01T11:48:15.745122+00:00",
+  "updated_at": "2027-01-01T14:02:04.347557+00:00",
   "sources": {
     "athlete": "https://taekwondo.tv/en/athletes/75859-helena-stefanovic",
     "eu_ranking": "https://taekwondo.tv/en/rankings/european-kyorugi/european-cadet/f-47kg",
     "ch_ranking": "https://ksdranking.taekwondo.ch/rankings"
+  },
+  "ch_ranking": {
+    "rank_in_47kg_female": 1,
+    "points": 29.0,
+    "club": "El Taekwondo",
+    "gender": "Female",
+    "weight": "-47kg",
+    "females_47kg_in_list": 2,
+    "period": "2026 - Carry Over (Latest)",
+    "source_note": "Cadet-Liste, Filter nach Geschlecht/Gewicht im Skript"
   },
   "eu_ranking": {},
   "athlete_summary": {},
