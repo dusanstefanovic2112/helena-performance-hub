@@ -341,8 +341,8 @@
       </div>
       <div class="kpi" style="--kpi-color:#3b82f6">
         <div class="label">Europa-Rang (WTE)</div>
-        <div class="val">#33</div>
-        <div class="meta">von 253 Athletinnen · 26.23 Pkt. (12/2026)</div>
+        <div class="val" id="euRankVal">#33</div>
+        <div class="meta" id="euRankMeta">von 253 Athletinnen · 26.23 Pkt. (12/2026)</div>
       </div>
       <div class="kpi" style="--kpi-color:#f59e0b">
         <div class="label">Swiss Ranking 2026</div>
@@ -422,7 +422,7 @@
           <tr><td style="color:var(--muted);width:42%">Athletin</td><td><strong>Helena Stefanovic</strong> (Jg. 2014)</td></tr>
           <tr><td style="color:var(--muted)">Club / Schule</td><td>EL Taekwondo Club Opfikon · Sporttalentklasse ZH</td></tr>
           <tr><td style="color:var(--muted)">Trainerteam</td><td>Ehsan Naghibzadeh (4. Dan) &amp; Lisa Vogt (4. Dan)</td></tr>
-          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3646535344764257535d415958525918555e">[email&#160;protected]</a></span>)</td></tr>
+          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2555404057655144404e524a4b414a0b464d">[email&#160;protected]</a></span>)</td></tr>
           <tr><td style="color:var(--muted)">Trainingsumfang</td><td>~14.5 Stunden / Woche</td></tr>
           <tr><td style="color:var(--muted)">Langfristiges Ziel</td><td>Medaille an einer WM (Kadetten / Junioren)</td></tr>
         </table>
@@ -780,12 +780,12 @@
     <div class="kpi-grid">
       <div class="kpi" style="--kpi-color:#3b82f6">
         <div class="label">Internat. Kämpfe (2026)</div>
-        <div class="val">14</div>
-        <div class="meta">6 Siege · 8 Niederlagen</div>
+        <div class="val" id="kmVal">14</div>
+        <div class="meta" id="kmMeta">6 Siege · 8 Niederlagen</div>
       </div>
       <div class="kpi" style="--kpi-color:#10b981">
         <div class="label">Win Rate (G/E-Turniere)</div>
-        <div class="val">42.9%</div>
+        <div class="val" id="wrVal">42.9%</div>
         <div class="meta">9 Events · Ø Platz 9.1</div>
       </div>
       <div class="kpi" style="--kpi-color:#f59e0b">
@@ -919,7 +919,31 @@
 
   <!-- TAB 6: HPT & LINKS -->
   <section id="tab-hpt" class="tab-panel">
-    <div class="card" style="margin-bottom:14px">
+    <div class="card" id="euManualCard" style="margin-bottom:14px;display:none">
+      <h2>EU-Ranking &amp; Athletenprofil · manuell eintragen</h2>
+      <div class="desc">Nach jedem Turnier oder einmal pro Woche von taekwondo.tv abschreiben. <span id="euManualStamp">Noch nicht eingetragen.</span></div>
+      <form id="euManualForm" style="display:grid;gap:8px">
+        <div class="row">
+          <div><label class="fl">Stand (Datum)</label><input type="date" id="emDate" required></div>
+          <div><label class="fl">EU-Rang (Cadet −47 kg)</label><input type="number" min="1" id="emRank" required></div>
+        </div>
+        <div class="row">
+          <div><label class="fl">Punkte</label><input type="number" min="0" step="0.01" id="emPts" required></div>
+          <div><label class="fl">Athletinnen gesamt</label><input type="number" min="1" id="emTotal"></div>
+        </div>
+        <div class="row">
+          <div><label class="fl">Kämpfe gesamt</label><input type="number" min="0" id="emMatches"></div>
+          <div><label class="fl">Siege</label><input type="number" min="0" id="emWins"></div>
+        </div>
+        <div class="row">
+          <div><label class="fl">Niederlagen</label><input type="number" min="0" id="emLosses"></div>
+          <div><label class="fl">Kämpfe-Jahr / Notiz</label><input type="text" spellcheck="true" lang="de" id="emNote" placeholder="z. B. Stand Saison 2027"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Werte speichern</button>
+        <div id="emMsg" style="font-size:12px;min-height:16px"></div>
+      </form>
+    </div>
+        <div class="card" style="margin-bottom:14px">
       <h2>HPT-Fortschritt · Vergleich (31.10.2026 vs. nächster Test)</h2>
       <div class="desc">Ziel: Hüftadduktion-Differenz L/R unter 10% senken</div>
       <form id="hptCompareForm" style="margin-bottom:12px">
@@ -1246,6 +1270,7 @@
     if (typeof renderPlanHistory === 'function') renderPlanHistory();
         if (typeof renderLogs === 'function') renderLogs();
         if (typeof renderSupplements === 'function') renderSupplements();
+        if (typeof renderEuManual === 'function') renderEuManual();
     if (typeof renderWeights === 'function') renderWeights();
         if (typeof renderSuppWeek === 'function') renderSuppWeek();
         if (typeof renderHptWeekly === 'function') renderHptWeekly();
@@ -1556,6 +1581,8 @@
     const rcd = document.getElementById('receiptCard');
     if (rcd) rcd.style.display = role === 'Eltern' ? 'block' : 'none';
     if (typeof renderReceipts === 'function') renderReceipts();
+    const euc = document.getElementById('euManualCard');
+    if (euc) euc.style.display = role === 'Trainer' ? 'block' : 'none';
   }
 
   // Event listeners: Role switcher
@@ -2140,6 +2167,54 @@
     });
   })();
 
+  // ---- EU-Ranking & Athletenprofil (manuell, Trainer) ----
+  function renderEuManual() {
+    const m = state.euManual;
+    if (m) {
+      const rv = document.getElementById('euRankVal');
+      if (rv) rv.textContent = '#' + m.rank;
+      const rm = document.getElementById('euRankMeta');
+      if (rm) rm.textContent = 'von ' + (m.total || '?') + ' Athletinnen · ' + m.pts + ' Pkt. (' + fmtDate(m.date) + ')';
+      if (m.matches != null) {
+        const kv = document.getElementById('kmVal'); if (kv) kv.textContent = m.matches;
+        const km = document.getElementById('kmMeta'); if (km) km.textContent = (m.wins ?? '?') + ' Siege · ' + (m.losses ?? '?') + ' Niederlagen';
+      }
+      if (m.matches > 0 && m.wins != null) {
+        const wv = document.getElementById('wrVal'); if (wv) wv.textContent = Math.round(m.wins / m.matches * 1000) / 10 + '%';
+      }
+      const st = document.getElementById('euManualStamp');
+      if (st) st.textContent = 'Zuletzt eingetragen: ' + fmtDate(m.date) + (m.note ? ' · ' + m.note : '');
+    }
+  }
+  (function euManualInit() {
+    const f = document.getElementById('euManualForm');
+    if (!f) return;
+    const dEl = document.getElementById('emDate');
+    if (dEl && !dEl.value) dEl.value = today;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const num = id => { const v = document.getElementById(id).value; return v === '' ? null : Number(v); };
+      const rank = num('emRank'), pts = num('emPts');
+      const msg = document.getElementById('emMsg');
+      if (!rank || pts === null) { msg.style.color = '#fda4af'; msg.textContent = 'Bitte Rang und Punkte eintragen.'; return; }
+      const matches = num('emMatches'), wins = num('emWins'), losses = num('emLosses');
+      if (matches != null && wins != null && losses != null && wins + losses > matches) {
+        msg.style.color = '#fda4af'; msg.textContent = 'Siege + Niederlagen sind mehr als Kämpfe gesamt. Bitte prüfen.'; return;
+      }
+      state.euManual = {
+        date: document.getElementById('emDate').value || today,
+        rank: rank, pts: pts, total: num('emTotal'),
+        matches: matches, wins: wins, losses: losses,
+        note: document.getElementById('emNote').value.trim()
+      };
+      saveData(state);
+      renderEuManual();
+      msg.style.color = '#10b981'; msg.textContent = 'Gespeichert ✓';
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    });
+    renderEuManual();
+  })();
+
   renderSuppWeek();
 
   // HPT Weekly Checklist (4 exercises, 2x per week)
@@ -2385,5 +2460,5 @@
 })();
 </script>
   <div id="motivationToast" onclick="this.classList.remove('show')"></div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72a667fab9423df',t:'MTc5ODczMTgxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72a667fab9423df',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73226edcb9c0d25',t:'MTc5ODgxMzA5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73226edcb9c0d25',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
