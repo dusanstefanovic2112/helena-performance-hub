@@ -8,6 +8,7 @@ RANKING_EU_URL = "https://taekwondo.tv/en/rankings/european-kyorugi/european-cad
 RANKING_CH_URL = "https://ksdranking.taekwondo.ch/rankings"
 WT_CALENDAR_URL = "https://www.worldtaekwondo.org/calendar/event-calendar/list?typeCd=TW&detailsKey=&year=2027"
 KEY_EVENTS_2027 = ["Poissy", "Insubria", "Italy Open", "Strasbourg", "Kaiserwinkel", "Lux", "Swiss Open", "Austrian Open", "President"]
+ATHLETE_NAME = "Helena Stefanovic"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; HelenaPerfHubBot/1.0)"}
 
@@ -47,6 +48,50 @@ def parse_athlete_summary(html: str) -> dict:
     return out
 
 
+def fetch_swiss_ranking_browser() -> dict:
+    """Öffnet die Swiss-Rangliste im Browser (Playwright), liest Cadet-Liste aus und
+    berechnet Helenas Platz unter Athletinnen in -47kg (Tabelle ist nach Rang sortiert)."""
+    from playwright.sync_api import sync_playwright
+
+    result = {"rank_in_47kg_female": None, "points": None, "club": None,
+              "gender": None, "weight": None, "females_47kg_in_list": None,
+              "period": None, "source_note": "Cadet-Liste, Filter nach Geschlecht/Gewicht im Skript"}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.goto(RANKING_CH_URL, wait_until="networkidle", timeout=60000)
+            page.wait_for_timeout(2000)
+            try:
+                page.get_by_text("Cadet", exact=True).first.click(timeout=4000)
+                page.wait_for_timeout(1500)
+            except Exception:
+                pass
+            body = page.inner_text("body")
+            m_per = re.search(r"(20\d\d\s*-\s*[^\n]*?\((?:Latest)\))", body)
+            if m_per:
+                result["period"] = m_per.group(1).strip()
+            rows = []
+            for row in page.locator("tr").all_inner_texts():
+                cells = [c.strip() for c in re.split(r"\t|\n", row) if c.strip()]
+                if len(cells) >= 6 and cells[0].isdigit():
+                    rows.append(cells)
+            females_47 = [c for c in rows if c[4] == "Female" and c[5] == "-47kg"]
+            result["females_47kg_in_list"] = len(females_47)
+            for pos, cells in enumerate(females_47, start=1):
+                if ATHLETE_NAME.lower() in cells[1].lower():
+                    result["rank_in_47kg_female"] = pos
+                    result["club"] = cells[2]
+                    m_pts = re.search(r"([\d\.]+)", cells[3])
+                    result["points"] = float(m_pts.group(1)) if m_pts else None
+                    result["gender"] = cells[4]
+                    result["weight"] = cells[5]
+                    break
+        finally:
+            browser.close()
+    return result
+
+
 def main():
     result = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
@@ -55,10 +100,19 @@ def main():
             "eu_ranking": RANKING_EU_URL,
             "ch_ranking": RANKING_CH_URL,
         },
+        "ch_ranking": {},
         "eu_ranking": {},
         "athlete_summary": {},
         "errors": [],
     }
+
+    try:
+        result["ch_ranking"] = fetch_swiss_ranking_browser()
+        if result["ch_ranking"].get("rank_in_47kg_female") is None:
+            result["errors"].append("Swiss ranking: Helena nicht in der gefilterten Liste gefunden")
+    except Exception as e:
+        result["errors"].append(f"Swiss ranking error: {e}")
+
     try:
         eu_html = fetch_text(RANKING_EU_URL)
         result["eu_ranking"] = parse_eu_ranking(eu_html)
@@ -76,7 +130,7 @@ def main():
         alerts = []
         for ev in KEY_EVENTS_2027:
             for m in re.finditer(re.escape(ev), wt_html, re.IGNORECASE):
-                snippet = wt_html[max(0, m.start()-80):m.end()+120]
+                snippet = wt_html[max(0, m.start() - 80):m.end() + 120]
                 if re.search(r"POSTPONED|CANCELLED|UPDATED|RESCHEDULED", snippet, re.IGNORECASE):
                     alerts.append({"event": ev, "flag": "STATUS_CHANGE_DETECTED"})
                     break
