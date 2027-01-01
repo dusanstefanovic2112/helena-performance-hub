@@ -1,0 +1,15 @@
+{
+  "updated_at": "2027-01-01T11:48:15.745122+00:00",
+  "sources": {
+    "athlete": "https://taekwondo.tv/en/athletes/75859-helena-stefanovic",
+    "eu_ranking": "https://taekwondo.tv/en/rankings/european-kyorugi/european-cadet/f-47kg",
+    "ch_ranking": "https://ksdranking.taekwondo.ch/rankings"
+  },
+  "eu_ranking": {},
+  "athlete_summary": {},
+  "errors": [
+    "EU ranking error: HTTP Error 403: Forbidden",
+    "Athlete profile error: HTTP Error 403: Forbidden"
+  ],
+  "tournament_alerts_2027": []
+}
