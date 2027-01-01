@@ -422,7 +422,7 @@
           <tr><td style="color:var(--muted);width:42%">Athletin</td><td><strong>Helena Stefanovic</strong> (Jg. 2014)</td></tr>
           <tr><td style="color:var(--muted)">Club / Schule</td><td>EL Taekwondo Club Opfikon · Sporttalentklasse ZH</td></tr>
           <tr><td style="color:var(--muted)">Trainerteam</td><td>Ehsan Naghibzadeh (4. Dan) &amp; Lisa Vogt (4. Dan)</td></tr>
-          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2555404057655144404e524a4b414a0b464d">[email&#160;protected]</a></span>)</td></tr>
+          <tr><td style="color:var(--muted)">National Coach</td><td>Peer Steinkellner (<span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7505101007350114101e021a1b111a5b161d">[email&#160;protected]</a></span>)</td></tr>
           <tr><td style="color:var(--muted)">Trainingsumfang</td><td>~14.5 Stunden / Woche</td></tr>
           <tr><td style="color:var(--muted)">Langfristiges Ziel</td><td>Medaille an einer WM (Kadetten / Junioren)</td></tr>
         </table>
@@ -577,9 +577,10 @@
       <div class="card">
         <h2>Gewichtsverlauf · Zielklasse −47 kg</h2>
         <div class="desc">Gesundes Gewichtsmanagement im Nachwuchsalter – keine extremen Cuts</div>
+        <div id="weightSimple" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px"></div>
         <div class="chart-box" id="weightChart"></div>
         <div class="note-box">
-          <strong>Ampel-Leitlinie:</strong> Grün = bis 47.0 kg (im Limit) · Gelb = 47.1–48.0 kg (leicht drüber, rechtzeitig planen) · Rot = über 48.0 kg (Gespräch Trainer/Eltern/Ernährung).
+          <strong>Limit:</strong> 49.0 kg normal · 47.0 kg ab 2 Wochen vor jedem Wettkampf (automatisch aus dem Jahresplan 2027). <strong>Ampel:</strong> Grün = im Limit · Gelb = bis 1 kg darüber (rechtzeitig planen) · Rot = mehr als 1 kg darüber (Gespräch Trainer/Eltern/Ernährung).
         </div>
       </div>
 
@@ -1395,8 +1396,9 @@
     if (!el) return;
     const wSorted = [...(state.weights || [])].sort((a,b) => b.date.localeCompare(a.date));
     const latestW = wSorted[0] ? Number(wSorted[0].kg) : 47.7;
-    const diffW = (latestW - 47.0).toFixed(1);
-    const wCls = latestW <= 47.0 ? 'ampel-green' : latestW <= 47.9 ? 'ampel-gold' : 'ampel-red';
+    const LW = weightLimitFor(wSorted[0] ? wSorted[0].date : null);
+    const diffW = (latestW - LW).toFixed(1);
+    const wCls = latestW <= LW ? 'ampel-green' : latestW <= LW + 1 ? 'ampel-gold' : 'ampel-red';
 
     const today = new Date().toISOString().slice(0,10);
     const daySupp = (state.supplements && state.supplements[today]) || {};
@@ -1413,7 +1415,7 @@
 
     const daysLeft = Math.max(0, Math.ceil((new Date('2027-02-06T00:00:00') - new Date()) / 86400000));
     el.innerHTML =
-      '<div class="ampel-card ' + wCls + '"><div class="albl">Gewicht aktuell</div><div class="aval">' + latestW.toFixed(1) + ' kg</div><div class="asub">Ziel −47.0 kg (' + (diffW > 0 ? '+' : '') + diffW + ' kg)</div></div>' +
+      '<div class="ampel-card ' + wCls + '"><div class="albl">Gewicht aktuell</div><div class="aval">' + latestW.toFixed(1) + ' kg</div><div class="asub">Limit ' + LW.toFixed(1) + ' kg (' + (diffW > 0 ? '+' : '') + diffW + ' kg)</div></div>' +
       '<div class="ampel-card ' + sCls + '"><div class="albl">Supplements heute</div><div class="aval">' + doneS + '/' + SUPP_SLOTS.length + '</div><div class="asub">🔥 Streak: ' + streak + ' Tag' + (streak === 1 ? '' : 'e') + ' komplett</div></div>' +
       '<div class="ampel-card ampel-gold"><div class="albl">Nächstes Turnier</div><div class="aval">' + daysLeft + ' Tage</div><div class="asub">Poissy Open E2 · 06.02.2027</div></div>';
   }
@@ -1438,12 +1440,14 @@
   }
 
   function renderWeights() {
+    if (typeof renderWeightSimple === 'function') renderWeightSimple();
     const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
     const latest = sorted[sorted.length - 1];
     if (latest) {
       document.getElementById('kpiWeight').textContent = `${latest.val.toFixed(1)} kg`;
-      const diff = (47.0 - latest.val).toFixed(1);
-      const status = latest.val <= 47.0 ? `im Limit (${diff} kg Puffer)` : `${Math.abs(diff)} kg über Limit`;
+      const LL = weightLimitFor(latest.date);
+      const diff = (LL - latest.val).toFixed(1);
+      const status = latest.val <= LL ? `im Limit (${diff} kg Puffer)` : `${Math.abs(diff)} kg über Limit`;
       document.getElementById('kpiWeightMeta').textContent = `Zielklasse −47 kg · ${status}`;
     }
 
@@ -1457,17 +1461,18 @@
       y: yOf(d.val),
       ...d
     }));
-    const limitY = yOf(47.0);
+    const LC = weightLimitFor();
+    const limitY = yOf(LC);
     const linePath = pts.map((p, i) => `${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
     const grid = [46.5, 47.0, 47.5, 48.0, 48.5, 49.0].map(v => {
       const y = yOf(v);
-      return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${v===47.0?'#f59e0b':'#1f2a44'}" stroke-dasharray="${v===47.0?'6,4':'3,4'}" stroke-width="${v===47.0?1.8:1}"/>
-              <text x="${padL-7}" y="${y+4}" text-anchor="end" fill="${v===47.0?'#fcd34d':'#9ca3af'}" font-size="10.5">${v.toFixed(1)}</text>`;
+      return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${v===LC?'#f59e0b':'#1f2a44'}" stroke-dasharray="${v===LC?'6,4':'3,4'}" stroke-width="${v===LC?1.8:1}"/>
+              <text x="${padL-7}" y="${y+4}" text-anchor="end" fill="${v===LC?'#fcd34d':'#9ca3af'}" font-size="10.5">${v.toFixed(1)}</text>`;
     }).join('');
 
     const dots = pts.map(p => `
-      <circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.val<=47?'#10b981':(p.val<=48?'#f59e0b':'#e11d48')}" stroke="#0a0e17" stroke-width="2"/>
+      <circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.val<=LC?'#10b981':(p.val<=LC+1?'#f59e0b':'#e11d48')}" stroke="#0a0e17" stroke-width="2"/>
       <text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#f3f4f6" font-size="10.5" font-weight="700">${p.val.toFixed(1)}</text>
       <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#9ca3af" font-size="10">${fmtDate(p.date).slice(0,5)}</text>
     `).join('');
@@ -1475,15 +1480,16 @@
     document.getElementById('weightChart').innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
         ${grid}
-        <text x="${W-padR}" y="${limitY-6}" text-anchor="end" fill="#fcd34d" font-size="10.5" font-weight="700">Limit 47.0 kg</text>
+        <text x="${W-padR}" y="${limitY-6}" text-anchor="end" fill="#fcd34d" font-size="10.5" font-weight="700">Limit ${LC.toFixed(1)} kg</text>
         ${sorted.length > 1 ? `<path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
         ${dots}
       </svg>`;
 
     const visibleWeights = currentRole === 'Athletin' ? [...sorted].reverse().slice(0, 5) : [...sorted].reverse();
     document.getElementById('weightTable').innerHTML = visibleWeights.map(w => {
-      const b = w.val <= 47.0 ? '<span class="badge b-green">OK</span>'
-              : w.val <= 48.0 ? '<span class="badge b-gold">Achtung</span>'
+      const Lw = weightLimitFor(w.date);
+      const b = w.val <= Lw ? '<span class="badge b-green">OK</span>'
+              : w.val <= Lw + 1 ? '<span class="badge b-gold">Achtung</span>'
               : '<span class="badge b-red">Über Limit</span>';
       return `<tr><td>${fmtDate(w.date)}</td><td><strong>${w.val.toFixed(1)} kg</strong></td><td>${b}</td><td style="color:var(--muted);font-size:12px">${esc(w.by)}${w.note?' · '+esc(w.note):''}</td></tr>`;
     }).join('');
@@ -1581,6 +1587,7 @@
     const rcd = document.getElementById('receiptCard');
     if (rcd) rcd.style.display = role === 'Eltern' ? 'block' : 'none';
     if (typeof renderReceipts === 'function') renderReceipts();
+    applyCoachLayout(role);
     const euc = document.getElementById('euManualCard');
     if (euc) euc.style.display = role === 'Trainer' ? 'block' : 'none';
   }
@@ -1926,14 +1933,15 @@
     const weeks = Math.max(0.5, days / 7);
     const sorted = [...(state.weights || [])].sort((a,b) => a.date.localeCompare(b.date));
     const curW = sorted.length ? sorted[sorted.length-1].val : 47.7;
-    const diff = curW - 47.0;
+    const LCd = weightLimitFor();
+    const diff = curW - LCd;
     const pace = diff > 0 ? -(diff / weeks) : 0;
     const dEl = document.getElementById('countdownDays');
     const pEl = document.getElementById('countdownPace');
     const sEl = document.getElementById('countdownSub');
     if (dEl) dEl.textContent = days + ' Tage';
-    if (pEl) pEl.textContent = diff > 0 ? (pace.toFixed(2) + ' kg / Woche') : 'Im Limit (≤47.0 kg)';
-    if (sEl) sEl.textContent = 'Aktuell ' + curW.toFixed(1) + ' kg · Ziel −47.0 kg · Abstand: ' + (diff > 0 ? '+' + diff.toFixed(1) : diff.toFixed(1)) + ' kg';
+    if (pEl) pEl.textContent = diff > 0 ? (pace.toFixed(2) + ' kg / Woche') : 'Im Limit (≤' + LCd.toFixed(1) + ' kg)';
+    if (sEl) sEl.textContent = 'Aktuell ' + curW.toFixed(1) + ' kg · Limit ' + LCd.toFixed(1) + ' kg · Abstand: ' + (diff > 0 ? '+' + diff.toFixed(1) : diff.toFixed(1)) + ' kg';
   }
   renderCountdown();
 
@@ -2215,6 +2223,77 @@
     renderEuManual();
   })();
 
+  // Gewichtsgrenze: 47.0 kg ab 14 Tage vor einem Wettkampf (bis Ende), sonst 49.0 kg
+  function weightLimitFor(iso) {
+    const day = iso || new Date().toISOString().slice(0, 10);
+    const t = new Date(day + 'T00:00:00').getTime();
+    for (const ev of PLAN_2027) {
+      if (ev.c !== 'Wettkampf') continue;
+      const ds = [...ev.d.matchAll(/(\d{2})\.(\d{2})\.(\d{4})?/g)];
+      if (!ds.length) continue;
+      const yr = (ev.d.match(/(\d{4})/) || [])[1];
+      if (!yr) continue;
+      const toT = m => new Date(yr + '-' + m[2] + '-' + m[1] + 'T00:00:00').getTime();
+      const start = toT(ds[0]), end = toT(ds[ds.length - 1]);
+      if (t >= start - 14 * 86400000 && t <= end) return 47.0;
+    }
+    return 49.0;
+  }
+  window.weightLimitFor = weightLimitFor;
+
+  // ---- Bereinigung: Karten verschieben & Rollen-Ansicht ----
+  // Supplements + Buchhaltung gehören in den Jahresplan 2027
+  (function moveCardsToPlan() {
+    const target = document.getElementById('tab-plan2027');
+    if (!target) return;
+    const ids = ['suppAlertCard', 'suppCard', 'suppStockCard', 'receiptCard'];
+    ids.forEach(id => { const el = document.getElementById(id); if (el) target.appendChild(el); });
+    const wk = document.getElementById('suppWeekBar');
+    if (wk) { const c = wk.closest('.card'); if (c) target.appendChild(c); }
+  })();
+
+  // Trainer: Trainingsplan ausblenden, Essensplan nach oben
+  let mealHome = null;
+  function applyCoachLayout(role) {
+    const h = [...document.querySelectorAll('#tab-training h2')].find(x => x.textContent.includes('Wochen-Trainingsplan'));
+    const planCard = h ? h.closest('.card') : null;
+    if (planCard) planCard.style.display = role === 'Trainer' ? 'none' : '';
+    const mw = document.getElementById('mealEditWrap');
+    const mCard = mw ? (mw.closest('.card') || mw) : null;
+    const tabW = document.getElementById('tab-weight');
+    if (mCard && tabW) {
+      if (!mealHome) mealHome = { parent: mCard.parentNode, next: mCard.nextSibling };
+      if (role === 'Trainer') {
+        tabW.insertBefore(mCard, tabW.firstChild);
+      } else if (mCard.parentNode === tabW && mealHome) {
+        mealHome.parent.insertBefore(mCard, mealHome.next && mealHome.next.parentNode === mealHome.parent ? mealHome.next : null);
+      }
+    }
+  }
+
+  // Athletin: einfache Übersicht (aktuell, Abstand zum Limit, Trend 7 Tage)
+  function renderWeightSimple() {
+    const box = document.getElementById('weightSimple');
+    if (!box) return;
+    const sorted = [...(state.weights || [])].sort((a, b) => a.date.localeCompare(b.date));
+    const last = sorted[sorted.length - 1];
+    if (!last) { box.innerHTML = '<div style="grid-column:1/-1;font-size:12.5px;color:#9ca3af">Noch kein Gewicht eingetragen.</div>'; return; }
+    const LIMIT = weightLimitFor(last.date);
+    const diff = Math.round((last.val - LIMIT) * 10) / 10;
+    const cls = last.val <= LIMIT ? '#10b981' : last.val <= LIMIT + 1 ? '#f59e0b' : '#e11d48';
+    const weekAgo = new Date(new Date(last.date).getTime() - 7 * 86400000).toISOString().slice(0, 10);
+    const prev = [...sorted].reverse().find(w => w.date <= weekAgo);
+    const trend = prev ? Math.round((last.val - prev.val) * 10) / 10 : null;
+    const trendTxt = trend === null ? '–' : (trend > 0 ? '+' : '') + trend.toFixed(1) + ' kg';
+    const tile = (label, value, color) => '<div style="background:#0f1625;border:1px solid var(--border);border-radius:10px;padding:10px 12px">' +
+      '<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">' + label + '</div>' +
+      '<div style="font-size:18px;font-weight:800;color:' + color + ';margin-top:2px">' + value + '</div></div>';
+    box.innerHTML =
+      tile('Aktuell', last.val.toFixed(1) + ' kg', cls) +
+      tile('Abstand Limit', (diff > 0 ? '+' : '') + diff.toFixed(1) + ' kg', cls) +
+      tile('Trend 7 Tage', trendTxt, trend === null ? 'var(--muted)' : (trend <= 0 ? '#10b981' : '#f59e0b'));
+  }
+
   renderSuppWeek();
 
   // HPT Weekly Checklist (4 exercises, 2x per week)
@@ -2460,5 +2539,5 @@
 })();
 </script>
   <div id="motivationToast" onclick="this.classList.remove('show')"></div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73226edcb9c0d25',t:'MTc5ODgxMzA5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73226edcb9c0d25',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7324c6158eda43d',t:'MTc5ODgxNDYyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7324c6158eda43d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
